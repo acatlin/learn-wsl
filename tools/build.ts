@@ -139,6 +139,7 @@ function pageShell(opts: { pagePath: string; title: string; description: string;
 <title>${escapeHtml(opts.title)} · ${SITE_TITLE}</title>
 <meta name="description" content="${escapeHtml(opts.description)}">
 <link rel="stylesheet" href="${p}assets/css/course.css">
+<link rel="icon" href="${p}assets/icon.svg" type="image/svg+xml">
 <script src="${p}assets/js/course.js" defer></script>
 </head>
 <body class="${opts.bodyClass}">

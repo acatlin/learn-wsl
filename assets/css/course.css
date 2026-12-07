@@ -522,5 +522,19 @@ details[open] > summary { margin-bottom: 0.5rem; }
   .note, .win { break-inside: avoid; }
   .sidenote { float: none; width: auto; margin: 0.4rem 0 0.8rem 1rem; }
   h2, h3 { break-after: avoid; }
-  .sheet { columns: 2; column-gap: 1.2rem; }
+
+  /* The cheat sheet: dense, two columns, two Letter or A4 pages. */
+  .sheet { columns: 2; column-gap: 14pt; font-size: 7.4pt; line-height: 1.25; }
+  .sheet section { margin-bottom: 5pt; }
+  .sheet h2 { margin: 0 0 1.5pt; font-size: 8.4pt; }
+  .sheet table { margin: 0; font-size: 7.4pt; }
+  .sheet td { padding: 1.2pt 3pt 1.2pt 0; }
+  .sheet code, .sheet kbd { padding: 0; border: 0; background: none; font-size: 7pt; }
+  .sheet td:first-child { width: 50%; }
+  .page-reference .ref-head { margin-bottom: 6pt; }
+  .page-reference .ref-head .kicker { display: none; }
+  .page-reference .ref-head h1 { margin: 0; font-size: 17pt; }
+  .page-reference .ref-head .subtitle { margin: 0; font-size: 9pt; }
 }
+
+@page { margin: 0.45in; }

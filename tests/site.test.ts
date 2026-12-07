@@ -30,6 +30,7 @@ describe("pages", () => {
       assert.match(source, /^<!DOCTYPE html>\n<html lang="en">/, `${page}: doctype and lang`);
       assert.ok(source.includes(`<link rel="stylesheet" href="${prefix}assets/css/course.css">`), `${page}: stylesheet`);
       assert.ok(source.includes(`<script src="${prefix}assets/js/course.js" defer></script>`), `${page}: script`);
+      assert.ok(source.includes(`<link rel="icon" href="${prefix}assets/icon.svg" type="image/svg+xml">`), `${page}: icon`);
       assert.match(source, /<!-- site-header -->\n<header class="site-header">/, `${page}: header not built`);
       assert.match(source, /<!-- site-footer -->\n<footer class="site-footer">/, `${page}: footer not built`);
       assert.match(source, /<meta name="description" content="[^"]{40,}">/, `${page}: description`);
