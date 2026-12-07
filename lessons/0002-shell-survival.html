@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2: Find your way around the shell · Learn WSL</title>
+<meta name="description" content="Read the bash prompt, move between folders, and make, copy and remove files from the command line.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body class="page-lesson">
+<!-- site-header -->
+<header class="site-header">
+  <a class="brand" href="../index.html">Learn WSL</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="../index.html#lessons">Lessons</a>
+    <a href="../reference/cheat-sheet.html">Cheat sheet</a>
+    <a href="../reference/glossary.html">Glossary</a>
+    <a href="../practice.html">Practice</a>
+    <a href="../tutor.html">AI tutor</a>
+    <a href="../resources.html">Resources</a>
+  </nav>
+</header>
+<!-- /site-header -->
+<main id="main">
+<article class="lesson">
+<header class="lesson-head">
+<p class="kicker">Lesson 2 of 9 · about 15 minutes</p>
+<h1>Find your way around the shell</h1>
+<p class="subtitle">A dozen commands cover most of what you will type, and most of what Claude Code types on your behalf.</p>
+<p class="win"><strong>Your win:</strong> you build, explore and tidy a sandbox folder without touching the mouse.</p>
+</header>
+
+<section>
+<h2>Read the prompt</h2>
+<p>When Ubuntu is waiting for you, the <a href="../reference/glossary.html#prompt">prompt</a> tells you who and where you are:</p>
+<div class="cmd" data-shell="out"><pre><code>ada@laptop:~/code$</code></pre></div>
+<p>That is <em>user</em> <code>ada</code>, on <em>computer</em> <code>laptop</code>, in <em>folder</em> <code>~/code</code>, and <code>$</code> means the <a href="../reference/glossary.html#shell">shell</a> is ready. <code>~</code> is shorthand for your <a href="../reference/glossary.html#home-folder">home folder</a>, <code>/home/ada</code>. When this course shows a command, type it after the <code>$</code>; do not type the <code>$</code> itself.</p>
+<p class="sidenote">Rusty? Good news: your Mac is a Unix too. Everything in this lesson works the same in the macOS Terminal. The small differences come in <a href="0008-feel-like-your-mac.html">Lesson 8</a>.</p>
+</section>
+
+<section>
+<h2>One tree of folders</h2>
+<p>Linux has a single tree of folders. Its top is <code>/</code>, the root; everything else branches out below it. <a class="src" href="https://ubuntu.com/tutorials/command-line-for-beginners">Ubuntu: Command line for beginners</a> Your files live in <code>/home/ada</code>, and WSL hangs your Windows drives at <code>/mnt/c</code> and so on (<a href="0003-windows-linux-files.html">Lesson 3</a>).</p>
+<ul>
+<li>An <strong>absolute path</strong> starts at the root: <code>/home/ada/code</code>.</li>
+<li>A <strong>relative path</strong> starts where you are: <code>code/sandbox</code>.</li>
+<li><code>.</code> means this folder, <code>..</code> the folder above, <code>~</code> your home.</li>
+</ul>
+</section>
+
+<section>
+<h2>The dozen commands</h2>
+<table>
+<thead><tr><th scope="col">Type</th><th scope="col">It does</th></tr></thead>
+<tbody>
+<tr><td><code>pwd</code></td><td>Print the folder you are in (print working directory).</td></tr>
+<tr><td><code>ls</code> · <code>ls -la</code></td><td>List the folder. <code>-l</code> adds details; <code>-a</code> shows hidden dot-files. <a class="src" href="https://www.gnu.org/software/coreutils/manual/html_node/Which-files-are-listed.html">GNU ls</a></td></tr>
+<tr><td><code>cd code</code> · <code>cd ..</code> · <code>cd</code> · <code>cd -</code></td><td>Move into <code>code</code>; up one level; home; back to the previous folder.</td></tr>
+<tr><td><code>mkdir -p a/b</code></td><td>Make folders, parents included.</td></tr>
+<tr><td><code>touch notes.txt</code></td><td>Create an empty file (or update an existing file's time).</td></tr>
+<tr><td><code>cat notes.txt</code> · <code>less notes.txt</code></td><td>Print a file; or page through it (<kbd>Space</kbd> next page, <kbd>/</kbd> search, <kbd>q</kbd> quit).</td></tr>
+<tr><td><code>cp a.txt b.txt</code> · <code>cp -r dir copy</code></td><td>Copy a file; copy a folder and everything in it.</td></tr>
+<tr><td><code>mv old.txt new.txt</code></td><td>Move or rename. Replaces an existing <code>new.txt</code> without asking.</td></tr>
+<tr><td><code>rm file</code> · <code>rm -r dir</code></td><td>Delete a file; delete a folder and its contents. No Trash, no undo.</td></tr>
+<tr><td><code>man ls</code> · <code>ls --help</code></td><td>The full manual (<kbd>q</kbd> quits); a short summary.</td></tr>
+</tbody>
+</table>
+<div class="note warn"><span class="note-title">rm is forever</span>
+<p>Ubuntu's own tutorial warns that <code>rm</code> can wipe out thousands of files in an instant, "with no means to recover them". <a class="src" href="https://ubuntu.com/tutorials/command-line-for-beginners">Ubuntu: Command line for beginners</a> Before an <code>rm -r</code>, run <code>ls</code> on the same path and read what it would remove.</p></div>
+</section>
+
+<section>
+<h2>Try it: build a sandbox</h2>
+<p>Open Ubuntu and work through these. Tick each step as you go; the boxes remember.</p>
+<ol class="steps" data-steps="l2-sandbox">
+<li><p>Go home and confirm where you are.</p>
+<div class="cmd"><pre><code>cd
+pwd</code></pre></div>
+<div class="cmd" data-shell="out"><pre><code>/home/ada</code></pre></div></li>
+<li><p>Make a sandbox and step into it. <code>&amp;&amp;</code> runs the second command only if the first worked.</p>
+<div class="cmd"><pre><code>mkdir -p ~/code/sandbox &amp;&amp; cd ~/code/sandbox</code></pre></div></li>
+<li><p>Write a file, read it back, copy it, rename the copy, and look.</p>
+<div class="cmd"><pre><code>echo "hello from WSL" &gt; hello.txt
+cat hello.txt
+cp hello.txt copy.txt
+mv copy.txt renamed.txt
+ls -la</code></pre></div></li>
+<li><p>Copy a folder, then clean up. Read each line before you press Enter.</p>
+<div class="cmd"><pre><code>mkdir notes &amp;&amp; cp hello.txt notes/
+cp -r notes notes-backup
+rm renamed.txt
+rm -r notes-backup
+ls</code></pre></div>
+<div class="cmd" data-shell="out"><pre><code>hello.txt  notes</code></pre></div></li>
+</ol>
+</section>
+
+<section>
+<h2>Keys that save typing</h2>
+<table>
+<thead><tr><th scope="col">Key</th><th scope="col">It does</th></tr></thead>
+<tbody>
+<tr><td><kbd>Tab</kbd></td><td>Complete a command or file name. Press twice to list the choices.</td></tr>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Step through earlier commands.</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Search your command history as you type. <a class="src" href="https://www.gnu.org/software/bash/manual/html_node/Commands-For-History.html">Bash: history commands</a></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd> · <kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Jump to the start or end of the line. <a class="src" href="https://www.gnu.org/software/bash/manual/html_node/Commands-For-Moving.html">Bash: moving</a></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Clear the screen.</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>Stop the command that is running. (In Windows Terminal it copies instead when text is selected.)</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="check">
+<h2>Check yourself</h2>
+<div class="quiz" data-quiz="0002"><noscript><p>The quiz needs JavaScript.</p></noscript></div>
+<h3>Type it from memory</h3>
+<p>Recall is harder than recognition, and that is the point: effortful recall is what makes commands stick.</p>
+<div class="drill" data-drill="0002"></div>
+</section>
+
+<section class="after">
+<div class="primary-source"><span class="note-title">Primary source</span>
+<p>Canonical's tutorial <a href="https://ubuntu.com/tutorials/command-line-for-beginners">The Linux command line for beginners</a>. Work through it in your new Ubuntu. For depth later, Part 1 of William Shotts' free book <a href="https://linuxcommand.org/tlcl.php"><em>The Linux Command Line</em></a>.</p></div>
+<div class="ask-tutor"><span class="note-title">Ask your tutor</span>
+<p>Ask about anything that felt like magic. This prompt turns an AI into a drill partner. <a href="../tutor.html">More tutor prompts</a></p>
+<div class="copyable"><pre>I'm relearning the Linux shell (bash in Ubuntu on WSL) after years away. Give me five small file-and-folder tasks, one at a time, like "make a folder called logs inside ~/code/sandbox". Wait for my command, tell me whether it would work and why, then give the next task. Make the last two a little harder.</pre></div></div>
+<p><button class="lesson-done" type="button" data-lesson="0002">Mark this lesson done</button></p>
+</section>
+</article>
+<!-- lesson-nav -->
+<nav class="lesson-nav" aria-label="Lesson sequence">
+  <a class="prev" href="0001-install-wsl.html">← Lesson 1: Get WSL 2 and a modern Ubuntu</a>
+  <a class="next" href="0003-windows-linux-files.html">Lesson 3: Share files between Windows and Linux →</a>
+</nav>
+<!-- /lesson-nav -->
+</main>
+<!-- site-footer -->
+<footer class="site-footer">
+  <p>Learn WSL: Claude Code in bash on Windows, the way it works on your Mac. <a href="https://github.com/acatlin/learn-wsl">Source on GitHub</a>.
+  Your progress is saved in this browser only.</p>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

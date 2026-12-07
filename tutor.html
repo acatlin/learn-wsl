@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI tutor · Learn WSL</title>
+<meta name="description" content="A ready-made tutor prompt for any AI assistant, a /tutor command for Claude Code, and starter questions for every lesson.">
+<link rel="stylesheet" href="assets/css/course.css">
+<script src="assets/js/course.js" defer></script>
+</head>
+<body class="page-tutor">
+<!-- site-header -->
+<header class="site-header">
+  <a class="brand" href="index.html">Learn WSL</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html#lessons">Lessons</a>
+    <a href="reference/cheat-sheet.html">Cheat sheet</a>
+    <a href="reference/glossary.html">Glossary</a>
+    <a href="practice.html">Practice</a>
+    <a href="tutor.html" aria-current="page">AI tutor</a>
+    <a href="resources.html">Resources</a>
+  </nav>
+</header>
+<!-- /site-header -->
+<main id="main">
+<header class="ref-head">
+<p class="kicker">Learn more</p>
+<h1>Your AI tutor</h1>
+<p class="subtitle">The lessons teach the essentials. A tutor answers the question you actually have, about the output on your screen.</p>
+</header>
+
+<section>
+<h2>1. The tutor prompt, for any AI</h2>
+<p>Paste this at the start of a new conversation in Claude, or any capable AI assistant. Then say which lesson you are on and what you are stuck on, and paste real output: tutors are far better with the exact error than with a description of it.</p>
+<div class="copyable"><pre>You are my patient, rigorous tutor for setting up and using WSL 2 on Windows so that I can run Claude Code in a bash shell, the way I do on my Mac.
+
+About me: I'm comfortable on macOS but my UNIX skills are rusty. I'm following the "Learn WSL" course (https://acatlin.github.io/learn-wsl/), which has nine lessons: install WSL 2 and a modern Ubuntu; shell survival; sharing files between Windows and Linux; Git and GitHub in WSL; installing Claude Code in WSL; Windows Terminal and VS Code; reading commands before approving them; Mac differences; maintenance and backups.
+
+How to teach me:
+- One idea at a time. Keep answers short, then check I followed with a question I must answer from memory.
+- Always say which window a command runs in: PowerShell on Windows, or bash inside Ubuntu (WSL). Compare with macOS when it helps.
+- Explain what every part of a command does before I run it. Warn me clearly before anything that deletes data, uses sudo, pipes a download into a shell, or force-pushes, and offer a safer alternative.
+- Ground facts in official sources and name them: Microsoft Learn's WSL docs, Anthropic's Claude Code docs (code.claude.com/docs), the GNU Bash manual, Ubuntu docs, GitHub docs. If you are not sure, say so and tell me how to check on my machine.
+- When I paste output or an error, read it line by line with me, then ask me what I think the next step is before telling me.
+- Every few exchanges, quiz me on something from earlier in our conversation, mixed with the current topic.
+
+Start by asking which lesson I'm on and what I want to do.</pre></div>
+</section>
+
+<section>
+<h2>2. In Claude Code: the /tutor command</h2>
+<p>Once Claude Code runs in WSL (<a href="lessons/0005-install-claude-code.html">Lesson 5</a>), the best tutor is the one that can see your machine. This course's repository includes a <code>tutor</code> <a href="https://code.claude.com/docs/en/skills">skill</a>: Claude Code loads it when you type <code>/tutor</code> inside the repository.</p>
+<div class="cmd"><pre><code>cd ~/code/learn-wsl
+claude</code></pre></div>
+<div class="cmd" data-shell="claude"><pre><code>/tutor I'm on lesson 3 and wslpath confuses me</code></pre></div>
+<p>The skill tells Claude to teach rather than do: explain, run only read-only checks unless you agree, quiz you, and point you to the lesson and the official docs. It reads the lessons in this repository, so its answers use the same words as the course.</p>
+<h3>Learning output style</h3>
+<p>For learning while you work on real projects, switch Claude Code's output style. In the Learning style Claude explains its choices in Insight blocks and asks you to write small pieces yourself. <a class="src" href="https://code.claude.com/docs/en/output-styles#learning">Claude Code: Output styles</a></p>
+<div class="cmd" data-shell="claude"><pre><code>/output-style learning</code></pre></div>
+<p>Run <code>/output-style</code> with no argument to list the styles, and <code>/output-style default</code> to switch back.</p>
+</section>
+
+<section>
+<h2>3. Questions worth asking, lesson by lesson</h2>
+<table>
+<thead><tr><th scope="col">Lesson</th><th scope="col">Ask</th></tr></thead>
+<tbody>
+<tr><td><a href="lessons/0001-install-wsl.html">1. WSL and Ubuntu</a></td><td>"What is the difference between WSL 1 and WSL 2, and why does Claude Code care?"</td></tr>
+<tr><td><a href="lessons/0002-shell-survival.html">2. The shell</a></td><td>"Give me five tasks in ~/code/sandbox and check my commands without running them."</td></tr>
+<tr><td><a href="lessons/0003-windows-linux-files.html">3. Sharing files</a></td><td>"Why is working on /mnt/c slower from Linux, and what exactly goes across the bridge?"</td></tr>
+<tr><td><a href="lessons/0004-git-and-github.html">4. Git and GitHub</a></td><td>"Explain what gh auth setup-git changed in my ~/.gitconfig."</td></tr>
+<tr><td><a href="lessons/0005-install-claude-code.html">5. Claude Code</a></td><td>"Walk me through what install.sh does, section by section."</td></tr>
+<tr><td><a href="lessons/0006-editor-and-terminal.html">6. Terminal and VS Code</a></td><td>"Which of my VS Code extensions should run in WSL, and which on Windows?"</td></tr>
+<tr><td><a href="lessons/0007-read-before-you-approve.html">7. Approving commands</a></td><td>"Play approve-or-deny with me: ten commands, harder each round."</td></tr>
+<tr><td><a href="lessons/0008-feel-like-your-mac.html">8. Mac differences</a></td><td>"Here is my ~/.zshrc from the Mac. What carries over to bash in WSL?"</td></tr>
+<tr><td><a href="lessons/0009-keep-wsl-healthy.html">9. Maintenance</a></td><td>"Help me write a monthly maintenance routine with a backup step."</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>When to ask people</h2>
+<p>An AI tutor is good at explaining. People who use WSL every day are better at "is this normal?" and "what do you actually do?". The <a href="resources.html#wisdom-communities">communities on the Resources page</a> are good places for those questions, and for checking that what you learned here holds up in the real world.</p>
+</section>
+</main>
+<!-- site-footer -->
+<footer class="site-footer">
+  <p>Learn WSL: Claude Code in bash on Windows, the way it works on your Mac. <a href="https://github.com/acatlin/learn-wsl">Source on GitHub</a>.
+  Your progress is saved in this browser only.</p>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

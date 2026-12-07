@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1: Get WSL 2 and a modern Ubuntu · Learn WSL</title>
+<meta name="description" content="Install or repair WSL 2, pick a supported Ubuntu release, and run your first sudo command.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body class="page-lesson">
+<!-- site-header -->
+<header class="site-header">
+  <a class="brand" href="../index.html">Learn WSL</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="../index.html#lessons">Lessons</a>
+    <a href="../reference/cheat-sheet.html">Cheat sheet</a>
+    <a href="../reference/glossary.html">Glossary</a>
+    <a href="../practice.html">Practice</a>
+    <a href="../tutor.html">AI tutor</a>
+    <a href="../resources.html">Resources</a>
+  </nav>
+</header>
+<!-- /site-header -->
+<main id="main">
+<article class="lesson">
+<header class="lesson-head">
+<p class="kicker">Lesson 1 of 9 · about 15 minutes</p>
+<h1>Get WSL 2 and a modern Ubuntu</h1>
+<p class="subtitle">Find out what is already on your PC, replace what is too old, and run your first command as an administrator.</p>
+<p class="win"><strong>Your win:</strong> a supported Ubuntu opens in WSL 2 and <code>sudo apt update</code> runs cleanly.</p>
+</header>
+
+<section>
+<h2>What you are setting up</h2>
+<p>The Windows Subsystem for Linux (<a href="../reference/glossary.html#wsl">WSL</a>) lets you install a Linux <a href="../reference/glossary.html#distro">distro</a> such as Ubuntu and use its command-line tools directly on Windows, without managing a separate virtual machine or dual-booting. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/install">Microsoft: Install WSL</a> WSL 2 runs a real Linux kernel inside a lightweight virtual machine that Windows starts and stops for you. You can install several distros side by side; one of them is the <em>default</em>, the one plain <code>wsl</code> opens.</p>
+<p class="sidenote">Why WSL for Claude Code? On your Mac, Claude Code runs its shell commands in a Unix shell. Inside WSL it does the same: the same kind of shell, the same Linux tools, the same forward-slash paths. Your habits and scripts carry over.</p>
+<p>There are two windows to keep apart in this course, and every command box tells you which one to use:</p>
+<div class="cmd" data-shell="ps"><pre><code>wsl --version</code></pre></div>
+<div class="cmd"><pre><code>uname -a</code></pre></div>
+<p>Blue boxes run in <strong>PowerShell on Windows</strong>. Orange boxes run in <strong>bash inside Ubuntu</strong>. Grey boxes are for your Mac, and paper-coloured boxes show output.</p>
+</section>
+
+<section>
+<h2>Step 1: Look before you install</h2>
+<p>Open PowerShell (Start menu, type <em>PowerShell</em>) and list what WSL already has:</p>
+<div class="cmd" data-shell="ps"><pre><code>wsl --list --verbose</code></pre></div>
+<div class="cmd" data-shell="out"><pre><code>  NAME                   STATE           VERSION
+* Ubuntu-18.04           Stopped         2
+  Ubuntu                 Stopped         2
+  docker-desktop         Stopped         2</code></pre></div>
+<p>This shows each installed distro, whether it is running, and whether it uses WSL 1 or WSL 2. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands#list-installed-linux-distributions">Microsoft: Basic commands</a> Read three things:</p>
+<ul>
+<li><strong>VERSION</strong> should be 2 for the distro you will use.</li>
+<li>The <strong>*</strong> marks your default distro. <code>wsl --status</code> names it too.</li>
+<li>Names starting with <strong>docker-desktop</strong> belong to Docker Desktop. Leave them alone.</li>
+</ul>
+<p>Nothing listed, or <code>wsl</code> not recognized? Take <a href="#path-a">Path A</a>. Distros listed? Take <a href="#path-b">Path B</a>.</p>
+</section>
+
+<section id="path-a">
+<h2>Path A: a fresh install</h2>
+<ol class="steps" data-steps="l1-fresh">
+<li><p>Open the Start menu, type <em>PowerShell</em>, right-click it and choose <strong>Run as administrator</strong>.</p></li>
+<li><p>Install WSL and Ubuntu with one command, then restart Windows when asked. It enables the Windows features WSL needs and installs Ubuntu. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/install#install-wsl-command">Microsoft: Install WSL command</a></p>
+<div class="cmd" data-shell="ps-admin"><pre><code>wsl --install</code></pre></div></li>
+<li><p>After the restart, open <strong>Ubuntu</strong> from the Start menu. The first launch unpacks files, then asks you to create a username and password. They belong to Linux only and have no bearing on your Windows login. Nothing appears while you type the password; Microsoft calls this blind typing, and it is normal. This account can use <code>sudo</code>. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password">Microsoft: Set up your Linux username and password</a></p></li>
+<li><p>If <code>wsl --install</code> only prints help text, WSL is already installed. List what you can install, then install by name:</p>
+<div class="cmd" data-shell="ps"><pre><code>wsl --list --online
+wsl --install -d Ubuntu-24.04</code></pre></div>
+<p>Use a name from the list. If an install hangs at 0.0%, add <code>--web-download</code> before <code>-d</code>. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/install#install-wsl-command">Microsoft: Install WSL</a></p></li>
+</ol>
+</section>
+
+<section id="path-b">
+<h2>Path B: you already have WSL</h2>
+<ol class="steps" data-steps="l1-existing">
+<li><p>Update WSL itself. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands#update-wsl">Microsoft: Update WSL</a></p>
+<div class="cmd" data-shell="ps"><pre><code>wsl --update</code></pre></div></li>
+<li><p>Check which Ubuntu release a distro runs. Open it from the Start menu (or a Windows Terminal tab) and run:</p>
+<div class="cmd"><pre><code>grep PRETTY_NAME /etc/os-release</code></pre></div>
+<div class="cmd" data-shell="out"><pre><code>PRETTY_NAME="Ubuntu 24.04.1 LTS"</code></pre></div>
+<p>Your numbers will differ. You want <strong>22.04 or newer</strong>: Claude Code lists Ubuntu 20.04+ as its minimum, <a class="src" href="https://code.claude.com/docs/en/setup#system-requirements">Claude Code: System requirements</a> and Canonical ended standard support for 18.04 in May 2023 and for 20.04 in May 2025. <a class="src" href="https://ubuntu.com/about/release-cycle">Ubuntu release cycle</a></p></li>
+<li><p>Too old? Install a current release by name (pick one from <code>wsl --list --online</code>):</p>
+<div class="cmd" data-shell="ps"><pre><code>wsl --list --online
+wsl --install -d Ubuntu-24.04</code></pre></div></li>
+<li><p>Make the modern distro your default, using its name exactly as <code>wsl -l -v</code> shows it. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands#set-default-linux-distribution">Microsoft: Set default distribution</a></p>
+<div class="cmd" data-shell="ps"><pre><code>wsl --set-default Ubuntu-24.04</code></pre></div></li>
+<li><p>If any distro you plan to use shows VERSION 1, convert it. This can take a while; Microsoft recommends a backup first for large distros. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands#set-wsl-version-to-1-or-2">Microsoft: Set WSL version</a></p>
+<div class="cmd" data-shell="ps"><pre><code>wsl --set-version Ubuntu 2</code></pre></div></li>
+</ol>
+<div class="note warn"><span class="note-title">Do not delete the old distro yet</span>
+<p>An old distro may still hold files you want. <code>wsl --unregister</code> deletes a distro and everything in it permanently. <a href="0009-keep-wsl-healthy.html">Lesson 9</a> shows how to back one up first.</p></div>
+</section>
+
+<section>
+<h2>Step 2: Your first command as administrator</h2>
+<p>Open your new default Ubuntu and bring its software up to date:</p>
+<div class="cmd"><pre><code>sudo apt update &amp;&amp; sudo apt upgrade</code></pre></div>
+<ul>
+<li><code>sudo</code> runs one command as the superuser. It asks for <em>your</em> Linux password and remembers it for a while (15 minutes by default). <a class="src" href="https://ubuntu.com/tutorials/command-line-for-beginners">Ubuntu: Command line for beginners</a></li>
+<li><code>apt update</code> downloads fresh package information; <code>apt upgrade</code> installs available upgrades of the packages you have. <a class="src" href="https://manpages.ubuntu.com/manpages/noble/man8/apt.8.html">apt(8) manual</a></li>
+<li><code>&amp;&amp;</code> runs the second command only if the first succeeded. Answer <kbd>Y</kbd> when apt asks.</li>
+</ul>
+<p>Windows does not update your distro for you; doing it regularly is your job. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/setup/environment#update-and-upgrade-packages">Microsoft: Update and upgrade packages</a></p>
+</section>
+
+<section>
+<h2>If WSL will not start</h2>
+<ul>
+<li><strong>Error 0x80370102</strong>: turn on the <em>Virtual Machine Platform</em> Windows feature and make sure virtualization is enabled in your PC's firmware (BIOS/UEFI). <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/troubleshooting">Microsoft: Troubleshooting WSL</a></li>
+<li><strong>A timeout such as <code>HCS_E_CONNECTION_TIMEOUT</code></strong>: the WSL virtual machine did not answer in time. Try, in order: <code>wsl --shutdown</code> and open Ubuntu again; <code>wsl --update</code>; restart Windows. Still stuck? Search the exact error code in the <a href="https://github.com/microsoft/WSL/issues?q=HCS_E_CONNECTION_TIMEOUT">WSL issue tracker</a>, where people post fixes.</li>
+</ul>
+<p>More symptoms and fixes: <a href="../reference/troubleshooting.html">Troubleshooting</a>.</p>
+</section>
+
+<section id="check">
+<h2>Check yourself</h2>
+<p>Answer from memory first. Every answer explains itself and links to its source.</p>
+<div class="quiz" data-quiz="0001"><noscript><p>The quiz needs JavaScript.</p></noscript></div>
+<h3>Type it from memory</h3>
+<div class="drill" data-drill="0001"></div>
+</section>
+
+<section class="after">
+<div class="primary-source"><span class="note-title">Primary source</span>
+<p>Microsoft Learn, <a href="https://learn.microsoft.com/en-us/windows/wsl/install">How to install Linux on Windows with WSL</a>, then <a href="https://learn.microsoft.com/en-us/windows/wsl/setup/environment">Set up a WSL development environment</a>. Both are short and kept current by the WSL team.</p></div>
+<div class="ask-tutor"><span class="note-title">Ask your tutor</span>
+<p>Stuck, or curious why something works? Ask. Paste this into Claude (or any AI tutor), add your own output, and keep asking follow-up questions. <a href="../tutor.html">More tutor prompts</a></p>
+<div class="copyable"><pre>I'm on Lesson 1 of a WSL course: getting WSL 2 and a supported Ubuntu. Here is what `wsl --list --verbose` and `wsl --status` print on my PC:
+[paste output here]
+Explain each line in plain words, tell me whether I should install a newer Ubuntu or change my default, and then ask me two questions to check I understood.</pre></div></div>
+<p><button class="lesson-done" type="button" data-lesson="0001">Mark this lesson done</button></p>
+</section>
+</article>
+<!-- lesson-nav -->
+<nav class="lesson-nav" aria-label="Lesson sequence">
+  <a class="prev" href="../index.html#lessons">← Course map</a>
+  <a class="next" href="0002-shell-survival.html">Lesson 2: Find your way around the shell →</a>
+</nav>
+<!-- /lesson-nav -->
+</main>
+<!-- site-footer -->
+<footer class="site-footer">
+  <p>Learn WSL: Claude Code in bash on Windows, the way it works on your Mac. <a href="https://github.com/acatlin/learn-wsl">Source on GitHub</a>.
+  Your progress is saved in this browser only.</p>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

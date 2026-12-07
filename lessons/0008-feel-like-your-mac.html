@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 8: Close the gaps with your Mac · Learn WSL</title>
+<meta name="description" content="Know where bash in WSL differs from zsh on macOS, fix the sed -i trap, and add open, pbcopy and pbpaste to WSL.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body class="page-lesson">
+<!-- site-header -->
+<header class="site-header">
+  <a class="brand" href="../index.html">Learn WSL</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="../index.html#lessons">Lessons</a>
+    <a href="../reference/cheat-sheet.html">Cheat sheet</a>
+    <a href="../reference/glossary.html">Glossary</a>
+    <a href="../practice.html">Practice</a>
+    <a href="../tutor.html">AI tutor</a>
+    <a href="../resources.html">Resources</a>
+  </nav>
+</header>
+<!-- /site-header -->
+<main id="main">
+<article class="lesson">
+<header class="lesson-head">
+<p class="kicker">Lesson 8 of 9 · about 12 minutes</p>
+<h1>Close the gaps with your Mac</h1>
+<p class="subtitle">Most of what you type works on both machines. Learn the few places it does not, and paper over the rest with three aliases.</p>
+<p class="win"><strong>Your win:</strong> <code>open .</code>, <code>pbcopy</code> and <code>pbpaste</code> work in WSL, and you know the one <code>sed</code> flag that differs.</p>
+</header>
+
+<section>
+<h2>Two shells, one family</h2>
+<p>New accounts on current macOS use zsh as their shell. <a class="src" href="https://support.apple.com/en-us/102360">Apple: Use zsh as the default shell</a> Ubuntu in WSL gives you bash. For everyday commands, pipes and redirects they behave the same; they differ mainly in their settings files and some advanced features.</p>
+<table>
+<thead><tr><td></td><th scope="col">Your Mac</th><th scope="col">WSL (Ubuntu)</th></tr></thead>
+<tbody>
+<tr><td>Interactive shell</td><td>zsh</td><td>bash</td></tr>
+<tr><td>Settings file for aliases and PATH</td><td><code>~/.zshrc</code></td><td><code>~/.bashrc</code></td></tr>
+<tr><td>Core tools (<code>sed</code>, <code>ls</code>, <code>date</code>…)</td><td>BSD versions</td><td>GNU versions</td></tr>
+<tr><td>Open a file or folder</td><td><code>open</code></td><td><code>explorer.exe</code></td></tr>
+<tr><td>Clipboard</td><td><code>pbcopy</code> · <code>pbpaste</code></td><td><code>clip.exe</code> · PowerShell's <code>Get-Clipboard</code></td></tr>
+<tr><td>Package manager</td><td>Homebrew</td><td><code>apt</code> (Homebrew also runs on WSL 2)</td></tr>
+</tbody>
+</table>
+<p>Bash reads <code>~/.bashrc</code> each time it starts an interactive shell that is not a login shell, such as a new terminal tab. <a class="src" href="https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html">Bash: Startup files</a> That is where your aliases go.</p>
+<div class="note why"><span class="note-title">Claude Code reads it too</span>
+<p>Claude Code runs its commands in your <code>$SHELL</code> when that is bash or zsh, so bash in WSL. <a class="src" href="https://code.claude.com/docs/en/env-vars">Claude Code: Environment variables</a> Before it runs them it sources <code>~/.bashrc</code> (or <code>~/.zshrc</code>) and applies the aliases and functions it finds. <a class="src" href="https://code.claude.com/docs/en/tools-reference#bash-tool-behavior">Claude Code: Bash tool behavior</a> One <code>~/.bashrc</code> serves you and Claude.</p></div>
+</section>
+
+<section>
+<h2>The sed -i trap</h2>
+<p><code>sed -i</code> edits a file in place. GNU sed, in WSL, takes an optional backup suffix attached to the flag: <code>-i</code> alone means no backup. <a class="src" href="https://www.gnu.org/software/sed/manual/sed.html#Command_002dLine-Options">GNU sed: Command-line options</a> The BSD sed on your Mac expects an extension as the next argument, so <code>-i ''</code> means no backup. <a class="src" href="https://github.com/apple-oss-distributions/text_cmds/blob/main/sed/sed.1">Apple open source: sed(1)</a></p>
+<div class="cmd"><pre><code>sed -i 's/colour/color/g' notes.txt</code></pre></div>
+<div class="cmd" data-shell="mac"><pre><code>sed -i '' 's/colour/color/g' notes.txt</code></pre></div>
+<p>The form that works on both keeps a backup: <code>sed -i.bak 's/colour/color/g' notes.txt</code>, then delete <code>notes.txt.bak</code>. When Claude writes a script you will run on both machines, ask it to use that form. On the Mac, <code>brew install gnu-sed</code> adds GNU sed as <code>gsed</code>.</p>
+</section>
+
+<section>
+<h2>Make WSL answer to Mac commands</h2>
+<ol class="steps" data-steps="l8-aliases">
+<li><p>Open your settings file in the <code>nano</code> editor (<kbd>Ctrl</kbd>+<kbd>O</kbd> saves, <kbd>Ctrl</kbd>+<kbd>X</kbd> quits):</p>
+<div class="cmd"><pre><code>nano ~/.bashrc</code></pre></div></li>
+<li><p>Add these lines at the end. An <a href="../reference/glossary.html#alias">alias</a> swaps a word you type for a longer command. <a class="src" href="https://www.gnu.org/software/bash/manual/html_node/Aliases.html">Bash: Aliases</a></p>
+<div class="cmd" data-shell="file" data-file="~/.bashrc"><pre><code># Mac-style helpers for WSL
+alias open='explorer.exe'
+alias pbcopy='clip.exe'
+alias pbpaste='powershell.exe -NoProfile -Command Get-Clipboard -Raw | tr -d "\r"'</code></pre></div>
+<p><code>clip.exe</code> copies its input to the Windows clipboard; <code>Get-Clipboard</code> prints what the clipboard holds, and <code>-Raw</code> prints it as one block of text. <a class="src" href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/clip">Microsoft: clip</a> <a class="src" href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-clipboard">Microsoft: Get-Clipboard</a> PowerShell ends lines the Windows way, so <code>tr -d "\r"</code> deletes the extra carriage returns (<a href="0003-windows-linux-files.html">Lesson 3</a>). PowerShell can take a second or two to start, so <code>pbpaste</code> is slower than on your Mac.</p></li>
+<li><p>Reload the file in the shell you are using, then try each one:</p>
+<div class="cmd"><pre><code>source ~/.bashrc
+open .
+echo "from WSL" | pbcopy
+pbpaste</code></pre></div></li>
+</ol>
+<p class="sidenote">Want a quick check of which shell you have? <code>echo $SHELL</code> prints your login shell: <code>/bin/bash</code> in WSL, <code>/bin/zsh</code> on a current Mac.</p>
+</section>
+
+<section>
+<h2>One settings file for both machines?</h2>
+<p>You can keep one file and branch on the system name, which <code>uname -s</code> prints (<code>Linux</code> in WSL, <code>Darwin</code> on macOS):</p>
+<div class="cmd" data-shell="file" data-file="~/.bashrc or ~/.zshrc"><pre><code>if [ "$(uname -s)" = "Linux" ]; then
+  alias open='explorer.exe'
+fi</code></pre></div>
+<p>If you would rather use zsh in WSL too, <code>sudo apt install zsh</code> and <code>chsh -s "$(command -v zsh)"</code> switch your login shell; Claude Code then sources <code>~/.zshrc</code>. This course sticks with bash, which is what you asked for, and what most Linux documentation assumes.</p>
+</section>
+
+<section id="check">
+<h2>Check yourself</h2>
+<div class="quiz" data-quiz="0008"><noscript><p>The quiz needs JavaScript.</p></noscript></div>
+<h3>Type it from memory</h3>
+<div class="drill" data-drill="0008"></div>
+</section>
+
+<section class="after">
+<div class="primary-source"><span class="note-title">Primary source</span>
+<p>The <a href="https://www.gnu.org/software/bash/manual/html_node/index.html">GNU Bash Reference Manual</a>, especially <a href="https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html">Bash Startup Files</a> and <a href="https://www.gnu.org/software/bash/manual/html_node/Aliases.html">Aliases</a>. Side by side differences: this course's <a href="../reference/mac-vs-wsl.html">Mac vs WSL</a> page.</p></div>
+<div class="ask-tutor"><span class="note-title">Ask your tutor</span>
+<p>Paste a script you use on your Mac and ask what would break. <a href="../tutor.html">More tutor prompts</a></p>
+<div class="copyable"><pre>Here is a shell script or set of aliases I use on macOS with zsh:
+[paste here]
+Tell me line by line what would behave differently in bash on Ubuntu in WSL (GNU tools instead of BSD, bash instead of zsh, Windows interop), and give me a version that works on both. Then ask me to spot one difference myself.</pre></div></div>
+<p><button class="lesson-done" type="button" data-lesson="0008">Mark this lesson done</button></p>
+</section>
+</article>
+<!-- lesson-nav -->
+<nav class="lesson-nav" aria-label="Lesson sequence">
+  <a class="prev" href="0007-read-before-you-approve.html">← Lesson 7: Read a command before you approve it</a>
+  <a class="next" href="0009-keep-wsl-healthy.html">Lesson 9: Maintain, back up and fix WSL →</a>
+</nav>
+<!-- /lesson-nav -->
+</main>
+<!-- site-footer -->
+<footer class="site-footer">
+  <p>Learn WSL: Claude Code in bash on Windows, the way it works on your Mac. <a href="https://github.com/acatlin/learn-wsl">Source on GitHub</a>.
+  Your progress is saved in this browser only.</p>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

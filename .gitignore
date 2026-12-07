@@ -1,0 +1,25 @@
+# Review checklists are private working documents: never commit them.
+*-CHECKLIST.docx
+
+# Dependencies and build output
+node_modules/
+_site/
+
+# Local-only Claude Code settings and notes
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Secrets and keys: this repository is public
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+~$*

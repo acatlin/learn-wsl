@@ -1,0 +1,7 @@
+# Store every text file with LF line endings, even when it is checked out on Windows.
+# Shell scripts with CRLF endings fail in bash with "$'\r': command not found".
+* text=auto eol=lf
+*.sh text eol=lf
+*.docx binary
+*.png binary
+*.jpg binary

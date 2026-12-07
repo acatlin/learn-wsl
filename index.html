@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn WSL: Claude Code in bash on Windows</title>
+<meta name="description" content="A short course for Mac users: set up WSL 2 on Windows, share files with Windows, and run Claude Code in a bash shell the way it runs on your Mac.">
+<link rel="stylesheet" href="assets/css/course.css">
+<script src="assets/js/course.js" defer></script>
+</head>
+<body class="page-home">
+<!-- site-header -->
+<header class="site-header">
+  <a class="brand" href="index.html">Learn WSL</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html#lessons">Lessons</a>
+    <a href="reference/cheat-sheet.html">Cheat sheet</a>
+    <a href="reference/glossary.html">Glossary</a>
+    <a href="practice.html">Practice</a>
+    <a href="tutor.html">AI tutor</a>
+    <a href="resources.html">Resources</a>
+  </nav>
+</header>
+<!-- /site-header -->
+<main id="main">
+<section class="hero">
+<p class="kicker">A short course · nine lessons · about two hours</p>
+<h1>Learn WSL</h1>
+<p class="subtitle">Set up Linux on your Windows PC so Claude Code runs in bash the way it does on your Mac: same shell habits, same tools, same scripts.</p>
+<p>For people who know their way around a Mac but whose UNIX is rusty. Every step says which window to type in, every claim links to its source, and every lesson ends with a quiz that remembers what you missed.</p>
+</section>
+
+<section id="lessons">
+<h2>The lessons</h2>
+<p><span data-progress-summary>Progress is saved in this browser.</span> · <a href="practice.html">Practice</a> has <span data-due-count>some</span> items due.</p>
+<!-- course-map -->
+<ol class="course-map">
+  <li data-map-lesson="0001">
+    <span class="map-num">1</span>
+    <span class="map-body"><a href="lessons/0001-install-wsl.html">Get WSL 2 and a modern Ubuntu</a>
+    <span class="map-summary">Install or repair WSL, pick a supported Ubuntu, and run your first sudo command.</span></span>
+    <span class="map-meta">15 min <span class="map-status"></span></span>
+  </li>
+  <li data-map-lesson="0002">
+    <span class="map-num">2</span>
+    <span class="map-body"><a href="lessons/0002-shell-survival.html">Find your way around the shell</a>
+    <span class="map-summary">Read the prompt, move between folders, and make, copy and remove files.</span></span>
+    <span class="map-meta">15 min <span class="map-status"></span></span>
+  </li>
+  <li data-map-lesson="0003">
+    <span class="map-num">3</span>
+    <span class="map-body"><a href="lessons/0003-windows-linux-files.html">Share files between Windows and Linux</a>
+    <span class="map-summary">Reach C: from Linux, reach Linux from File Explorer, and keep projects in the fast place.</span></span>
+    <span class="map-meta">12 min <span class="map-status"></span></span>
+  </li>
+  <li data-map-lesson="0004">
+    <span class="map-num">4</span>
+    <span class="map-body"><a href="lessons/0004-git-and-github.html">Connect Git and GitHub inside WSL</a>
+    <span class="map-summary">Configure Git, sign in to GitHub with gh, and keep line endings sane.</span></span>
+    <span class="map-meta">15 min <span class="map-status"></span></span>
+  </li>
+  <li data-map-lesson="0005">
+    <span class="map-num">5</span>
+    <span class="map-body"><a href="lessons/0005-install-claude-code.html">Install and run Claude Code in WSL</a>
+    <span class="map-summary">Install the native Linux build, sign in from WSL, and run claude doctor.</span></span>
+    <span class="map-meta">12 min <span class="map-status"></span></span>
+  </li>
+  <li data-map-lesson="0006">
+    <span class="map-num">6</span>
+    <span class="map-body"><a href="lessons/0006-editor-and-terminal.html">Wire up Windows Terminal and VS Code</a>
+    <span class="map-summary">Open Ubuntu by default, copy and paste, and edit WSL files from VS Code.</span></span>
+    <span class="map-meta">10 min <span class="map-status"></span></span>
+  </li>
+  <li data-map-lesson="0007">
+    <span class="map-num">7</span>
+    <span class="map-body"><a href="lessons/0007-read-before-you-approve.html">Read a command before you approve it</a>
+    <span class="map-summary">Decode pipes, redirects and flags so you can judge what Claude wants to run.</span></span>
+    <span class="map-meta">15 min <span class="map-status"></span></span>
+  </li>
+  <li data-map-lesson="0008">
+    <span class="map-num">8</span>
+    <span class="map-body"><a href="lessons/0008-feel-like-your-mac.html">Close the gaps with your Mac</a>
+    <span class="map-summary">zsh versus bash, BSD versus GNU tools, and small aliases that feel like home.</span></span>
+    <span class="map-meta">12 min <span class="map-status"></span></span>
+  </li>
+  <li data-map-lesson="0009">
+    <span class="map-num">9</span>
+    <span class="map-body"><a href="lessons/0009-keep-wsl-healthy.html">Maintain, back up and fix WSL</a>
+    <span class="map-summary">Shut down, update, limit memory, back up a distro, and recover a lost password.</span></span>
+    <span class="map-meta">12 min <span class="map-status"></span></span>
+  </li>
+</ol>
+<!-- /course-map -->
+</section>
+
+<section>
+<h2>How to use this course</h2>
+<div class="cards">
+<div class="card"><h3>Do one lesson at a time</h3><p>Each lesson is short and ends in one concrete win on your own PC. Tick the steps as you go; the boxes remember.</p></div>
+<div class="card"><h3>Practice from memory</h3><p>Recalling a command beats rereading it. <a href="practice.html">Practice</a> mixes lessons and brings back what you missed, spaced over days.</p></div>
+<div class="card"><h3>Ask a tutor</h3><p>Stuck or curious? The <a href="tutor.html">AI tutor page</a> has a prompt for any AI, and a <code>/tutor</code> command for Claude Code in this repository.</p></div>
+<div class="card"><h3>Keep the cheat sheet near</h3><p>The <a href="reference/cheat-sheet.html">cheat sheet</a> prints on two pages. The <a href="reference/glossary.html">glossary</a> defines every term the lessons use.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Read the boxes by colour</h2>
+<div class="cmd" data-shell="ps"><pre><code>wsl --list --verbose</code></pre></div>
+<div class="cmd"><pre><code>ls -la ~/code</code></pre></div>
+<div class="cmd" data-shell="mac"><pre><code>sed -i '' 's/old/new/' notes.txt</code></pre></div>
+<div class="cmd" data-shell="out"><pre><code>Output you should see looks like this.</code></pre></div>
+<p>Blue runs in PowerShell on Windows. Orange runs in bash inside Ubuntu. Grey is for your Mac. Copy buttons copy the command only. Where a command shows <code>ada</code>, use your own user name.</p>
+</section>
+
+<section>
+<h2>Already partly set up?</h2>
+<p>This course's setup checker reads your WSL setup without changing anything and points each gap at the lesson that fixes it. Once you have cloned the repository into WSL (<a href="lessons/0004-git-and-github.html">Lesson 4</a>):</p>
+<div class="cmd"><pre><code>cd ~/code/learn-wsl &amp;&amp; bash scripts/check-setup.sh</code></pre></div>
+<p>Not cloned yet? <a href="https://github.com/acatlin/learn-wsl/blob/main/scripts/check-setup.sh">Read the script on GitHub</a>: it only reads your setup.</p>
+</section>
+
+<section>
+<h2>Reference</h2>
+<!-- reference-list -->
+<ul class="reference-list">
+  <li><a href="reference/cheat-sheet.html">Cheat sheet</a>: Bash, WSL and Claude Code commands on two printable pages.</li>
+  <li><a href="reference/setup-checklist.html">Setup checklist</a>: Every setup step in order, with the check that proves it worked.</li>
+  <li><a href="reference/mac-vs-wsl.html">Mac vs WSL</a>: What you do on your Mac, and the WSL way to do it.</li>
+  <li><a href="reference/troubleshooting.html">Troubleshooting</a>: Symptoms and fixes for the problems you are most likely to hit.</li>
+  <li><a href="reference/glossary.html">Glossary</a>: The words this course uses, defined once.</li>
+</ul>
+<!-- /reference-list -->
+<p>And <a href="resources.html">Resources</a>: the sources this course is built on, and communities where people answer WSL and Claude Code questions.</p>
+</section>
+</main>
+<!-- site-footer -->
+<footer class="site-footer">
+  <p>Learn WSL: Claude Code in bash on Windows, the way it works on your Mac. <a href="https://github.com/acatlin/learn-wsl">Source on GitHub</a>.
+  Your progress is saved in this browser only.</p>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

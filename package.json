@@ -1,0 +1,25 @@
+{
+  "name": "learn-wsl",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A short course: set up WSL 2 on Windows to run Claude Code in bash, the way you would on a Mac.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.ts",
+    "site": "node tools/build.ts --site",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "lint:html": "html-validate \"*.html\" \"lessons/*.html\" \"reference/*.html\"",
+    "check": "npm run typecheck && npm run build && npm test && npm run lint:html"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "html-validate": "^11.27.0",
+    "marked": "^18.4.0",
+    "typescript": "^7.0.2"
+  }
+}

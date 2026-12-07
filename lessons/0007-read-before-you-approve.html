@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7: Read a command before you approve it · Learn WSL</title>
+<meta name="description" content="Decode pipes, redirects and command lists so you can judge Claude Code's permission prompts, and set allow and deny rules for a project.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body class="page-lesson">
+<!-- site-header -->
+<header class="site-header">
+  <a class="brand" href="../index.html">Learn WSL</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="../index.html#lessons">Lessons</a>
+    <a href="../reference/cheat-sheet.html">Cheat sheet</a>
+    <a href="../reference/glossary.html">Glossary</a>
+    <a href="../practice.html">Practice</a>
+    <a href="../tutor.html">AI tutor</a>
+    <a href="../resources.html">Resources</a>
+  </nav>
+</header>
+<!-- /site-header -->
+<main id="main">
+<article class="lesson">
+<header class="lesson-head">
+<p class="kicker">Lesson 7 of 9 · about 15 minutes</p>
+<h1>Read a command before you approve it</h1>
+<p class="subtitle">Claude Code asks before it runs a shell command. Six symbols and a short list of danger signs let you answer quickly and well.</p>
+<p class="win"><strong>Your win:</strong> you judge six real-looking permission prompts, and your project denies Claude access to <code>.env</code> files.</p>
+</header>
+
+<section>
+<h2>Why this is the skill that matters</h2>
+<p>In its default (Manual) mode, Claude Code asks before shell commands, apart from a built-in set of read-only ones, and before editing files. <a class="src" href="https://code.claude.com/docs/en/permissions#permission-system">Claude Code: Permission system</a> Each prompt shows the exact command. You do not need to write bash fluently to approve well; you need to <em>read</em> it: what runs, in what order, and what gets written or deleted.</p>
+<div class="cmd" data-shell="out"><pre><code>Bash command
+  npm test
+  Run the test suite
+This command requires approval
+
+Do you want to proceed?
+❯ 1. Yes
+  2. Yes, and don't ask again for: npm test *
+  3. Yes, and switch to auto mode
+  4. No
+Esc to cancel · Tab to amend</code></pre></div>
+<p>This is the prompt from Anthropic's docs, drawn as text. Yours may differ a little between versions; the command line is the part to read. Option 2 saves a rule to <code>.claude/settings.local.json</code>, so think before you choose it. <a class="src" href="https://code.claude.com/docs/en/permissions#permission-system">Claude Code: Permission system</a></p>
+<p class="sidenote"><kbd>Shift</kbd>+<kbd>Tab</kbd> cycles permission modes: Manual, accept-edits and Plan, then others where available. <a class="src" href="https://code.claude.com/docs/en/interactive-mode#keyboard-shortcuts">Claude Code: Keyboard shortcuts</a></p>
+</section>
+
+<section>
+<h2>Six symbols</h2>
+<table>
+<thead><tr><th scope="col">Symbol</th><th scope="col">Example</th><th scope="col">Read it as</th></tr></thead>
+<tbody>
+<tr><td><code>|</code></td><td><code>ls -l /etc | less</code></td><td>Send the first command's output into the second. <a class="src" href="https://www.gnu.org/software/bash/manual/html_node/Pipelines.html">Bash: Pipelines</a></td></tr>
+<tr><td><code>&gt;</code></td><td><code>echo hi &gt; notes.txt</code></td><td>Write output to a file, <strong>replacing</strong> what was there. <a class="src" href="https://www.gnu.org/software/bash/manual/html_node/Redirections.html">Bash: Redirections</a></td></tr>
+<tr><td><code>&gt;&gt;</code></td><td><code>echo hi &gt;&gt; notes.txt</code></td><td>Append to the end of a file.</td></tr>
+<tr><td><code>&amp;&amp;</code></td><td><code>npm install &amp;&amp; npm test</code></td><td>Run the second only if the first succeeded. <a class="src" href="https://www.gnu.org/software/bash/manual/html_node/Lists.html">Bash: Lists</a></td></tr>
+<tr><td><code>;</code></td><td><code>cd build; rm -r *</code></td><td>Run the second <strong>whatever happened</strong> to the first. If <code>cd</code> fails, <code>rm</code> runs in the wrong folder.</td></tr>
+<tr><td><code>$( )</code></td><td><code>echo "$(date)"</code></td><td>Run the inner command first and paste its output in. <a class="src" href="https://www.gnu.org/software/bash/manual/html_node/Command-Substitution.html">Bash: Command substitution</a></td></tr>
+</tbody>
+</table>
+<p>Claude Code reads these too. A rule that allows <code>safe-cmd</code> does not allow <code>safe-cmd &amp;&amp; other-cmd</code>; every part of a compound command must be allowed on its own. <a class="src" href="https://code.claude.com/docs/en/permissions#compound-commands">Claude Code: Compound commands</a></p>
+</section>
+
+<section>
+<h2>Danger signs</h2>
+<ul>
+<li><strong><code>rm -rf</code> with a space in the path.</strong> <code>rm -rf ~ /code/app/tmp</code> is two targets: your entire home folder, and <code>/code/app/tmp</code>. Spaces separate arguments.</li>
+<li><strong><code>sudo</code></strong>: runs as the superuser, so the command can change anything on the system. Ask why it is needed.</li>
+<li><strong><code>curl … | bash</code> or <code>| sudo bash</code></strong>: runs a script from the internet without anyone reading it. Fine for an installer you chose; not for one you did not ask for.</li>
+<li><strong>Secrets leaving the machine</strong>: anything that reads <code>.env</code>, keys or tokens and sends them to <code>curl</code>, a paste site or a log.</li>
+<li><strong><code>--force</code></strong>, <code>git reset --hard</code>, <code>git clean</code>: they throw work away. <code>git push --force</code> can overwrite commits other people pushed.</li>
+<li><strong><code>&gt;</code> where you expected <code>&gt;&gt;</code></strong>: one character replaces a whole file.</li>
+</ul>
+<div class="note why"><span class="note-title">When you say no</span>
+<p>Move to <strong>No</strong>, press <kbd>Tab</kbd> to open a comment field, and tell Claude what to do instead; <kbd>Enter</kbd> sends both. "Use <code>git pull --rebase</code> first" teaches it more than a silent refusal. <a class="src" href="https://code.claude.com/docs/en/permissions#add-a-comment-when-you-answer-a-permission-prompt">Claude Code: Add a comment</a></p></div>
+</section>
+
+<section>
+<h2>Rules for a project</h2>
+<p>Some answers never change, so write them down. A <code>.claude/settings.json</code> file in a project is shared with everyone who works in that folder; <code>.claude/settings.local.json</code> is yours alone. <a class="src" href="https://code.claude.com/docs/en/settings#settings-files-and-who-they-affect">Claude Code: Settings files</a> Rules are checked deny first, then ask, then allow, and a deny always wins. <a class="src" href="https://code.claude.com/docs/en/permissions#manage-permissions">Claude Code: Manage permissions</a></p>
+<div class="cmd" data-shell="file" data-file=".claude/settings.json"><pre><code>{
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run test *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}</code></pre></div>
+<p>Settings files are strict JSON: no comments, no trailing commas. Run <code>/permissions</code> inside Claude Code to see every rule and which file it came from, and <code>/status</code> to confirm your file loaded. <a class="src" href="https://code.claude.com/docs/en/settings#edit-a-settings-file">Claude Code: Edit a settings file</a></p>
+<p class="sidenote">Rules are enforced by Claude Code itself, not by asking the model nicely. Writing "never read .env" in <code>CLAUDE.md</code> shapes what Claude tries; a deny rule is what stops it. <a class="src" href="https://code.claude.com/docs/en/permissions#manage-permissions">Claude Code: Permissions</a></p>
+</section>
+
+<section id="check">
+<h2>Judge the prompts</h2>
+<p>Each question is a prompt Claude might show you. Decide before you click.</p>
+<div class="quiz" data-quiz="0007"><noscript><p>The quiz needs JavaScript.</p></noscript></div>
+<h3>Write the command yourself</h3>
+<div class="drill" data-drill="0007"></div>
+</section>
+
+<section class="after">
+<div class="primary-source"><span class="note-title">Primary source</span>
+<p>Anthropic, <a href="https://code.claude.com/docs/en/permissions">Configure permissions</a>, and the <a href="https://www.gnu.org/software/bash/manual/html_node/Shell-Commands.html">Shell Commands chapter of the Bash manual</a> for pipelines, lists and redirections.</p></div>
+<div class="ask-tutor"><span class="note-title">Ask your tutor</span>
+<p>Next time a prompt puzzles you, ask before you answer. Any AI tutor can play the game below. <a href="../tutor.html">More tutor prompts</a></p>
+<div class="copyable"><pre>Play "approve or deny" with me. Show me one bash command at a time that a coding agent might ask to run in a Node project in WSL, mixing safe ones with subtly dangerous ones (pipes, redirects, rm with spaces, sudo, force pushes, secrets). I answer approve or deny with a reason; you tell me whether I was right and what the command really does. Ten rounds, harder as we go.</pre></div></div>
+<p><button class="lesson-done" type="button" data-lesson="0007">Mark this lesson done</button></p>
+</section>
+</article>
+<!-- lesson-nav -->
+<nav class="lesson-nav" aria-label="Lesson sequence">
+  <a class="prev" href="0006-editor-and-terminal.html">← Lesson 6: Wire up Windows Terminal and VS Code</a>
+  <a class="next" href="0008-feel-like-your-mac.html">Lesson 8: Close the gaps with your Mac →</a>
+</nav>
+<!-- /lesson-nav -->
+</main>
+<!-- site-footer -->
+<footer class="site-footer">
+  <p>Learn WSL: Claude Code in bash on Windows, the way it works on your Mac. <a href="https://github.com/acatlin/learn-wsl">Source on GitHub</a>.
+  Your progress is saved in this browser only.</p>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

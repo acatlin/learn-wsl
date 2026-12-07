@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary · Learn WSL</title>
+<meta name="description" content="The words this WSL and Claude Code course uses, each defined once.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body class="page-reference">
+<!-- generated from markdown by tools/build.ts: edit the .md file, not this page -->
+<!-- site-header -->
+<header class="site-header">
+  <a class="brand" href="../index.html">Learn WSL</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="../index.html#lessons">Lessons</a>
+    <a href="../reference/cheat-sheet.html">Cheat sheet</a>
+    <a href="../reference/glossary.html" aria-current="page">Glossary</a>
+    <a href="../practice.html">Practice</a>
+    <a href="../tutor.html">AI tutor</a>
+    <a href="../resources.html">Resources</a>
+  </nav>
+</header>
+<!-- /site-header -->
+<main id="main">
+<article class="reference">
+<header class="ref-head">
+<p class="kicker">Reference</p>
+<h1>WSL and Claude Code Glossary</h1>
+<p class="subtitle">The words this course uses for running Linux on Windows with WSL 2 and working in it with bash and Claude Code. Each term is defined once; the lessons use these words and avoid the alternatives listed.</p>
+</header>
+<section>
+<h2 id="section-wsl-and-windows">WSL and Windows</h2>
+<dl class="glossary">
+  <dt id="wsl">WSL</dt>
+  <dd>The Windows Subsystem for Linux: the Windows feature that runs Linux distros and their command-line tools on Windows. In this course &quot;WSL&quot; means WSL 2 unless it says WSL 1.
+    <p class="avoid">Avoid: Bash on Windows, the Linux subsystem</p></dd>
+  <dt id="wsl-2">WSL 2</dt>
+  <dd>The version of WSL that runs a real Linux kernel in a lightweight virtual machine that Windows starts and stops for you. Claude Code&#39;s sandboxing needs it.
+    <p class="avoid">Avoid: WSL VM (except when talking about the virtual machine itself)</p></dd>
+  <dt id="distro">Distro</dt>
+  <dd>One installed Linux distribution in WSL, such as <code>Ubuntu-24.04</code>, with its own files, users and software. One distro is the default.
+    <p class="avoid">Avoid: instance, image, VM</p></dd>
+  <dt id="default-distro">Default distro</dt>
+  <dd>The distro that a plain <code>wsl</code> command opens, marked with <code>*</code> in <code>wsl --list --verbose</code>.
+    <p class="avoid">Avoid: main distro, primary distro</p></dd>
+  <dt id="powershell">PowerShell</dt>
+  <dd>The Windows command-line shell. In this course, commands in blue boxes run here, not in Ubuntu.
+    <p class="avoid">Avoid: the Windows terminal, cmd (CMD is a different, older shell)</p></dd>
+  <dt id="windows-terminal">Windows Terminal</dt>
+  <dd>The Windows app that hosts shells in tabs and panes, one profile per shell or distro. It is the window; PowerShell and bash are the shells inside it.
+    <p class="avoid">Avoid: console, command prompt</p></dd>
+  <dt id="interop">Interop</dt>
+  <dd>WSL&#39;s ability to run Windows programs from bash (such as <code>explorer.exe</code>) and Linux programs from PowerShell (such as <code>wsl ls</code>).
+    <p class="avoid">Avoid: bridging, integration</p></dd>
+  <dt id="wslconfig">.wslconfig</dt>
+  <dd>The settings file in your Windows user folder that configures the WSL 2 virtual machine for all distros, such as its memory limit.
+    <p class="avoid">Avoid: WSL settings (ambiguous with wsl.conf)</p></dd>
+  <dt id="wsl-conf">wsl.conf</dt>
+  <dd>The settings file at <code>/etc/wsl.conf</code> inside one distro that configures only that distro, such as systemd or its default user.
+    <p class="avoid">Avoid: distro settings</p></dd>
+</dl>
+</section>
+<section>
+<h2 id="section-files-and-paths">Files and paths</h2>
+<dl class="glossary">
+  <dt id="file-system">File system</dt>
+  <dd>The way a drive organizes files. Windows drives use NTFS; each WSL 2 distro has its own ext4 file system on a virtual disk.
+    <p class="avoid">Avoid: filesystem drive, partition</p></dd>
+  <dt id="ext4">ext4</dt>
+  <dd>The Linux file system each WSL 2 distro uses, stored in a virtual hard disk (<code>.vhdx</code>) file on Windows. Linux tools and Claude Code run fastest on it.
+    <p class="avoid">Avoid: the Linux drive</p></dd>
+  <dt id="mnt-c">/mnt/c</dt>
+  <dd>The path where WSL mounts the Windows <code>C:</code> drive inside Linux, so <code>C:\Users</code> is <code>/mnt/c/Users</code>.
+    <p class="avoid">Avoid: the C mount, Windows folder</p></dd>
+  <dt id="wsl-localhost">\\wsl.localhost</dt>
+  <dd>The network path where Windows sees each distro&#39;s files, as in <code>\\wsl.localhost\Ubuntu\home\ada</code>. Microsoft&#39;s docs also use <code>\\wsl$</code> for the same place; <code>\\wsl$</code> on its own lists every distro.
+    <p class="avoid">Avoid: WSL share, network drive</p></dd>
+  <dt id="home-folder">Home folder</dt>
+  <dd>Your personal folder in Linux, <code>/home/&lt;user&gt;</code>, written <code>~</code> for short. Projects live under <code>~/code</code>.
+    <p class="avoid">Avoid: home directory (fine, but this course says folder), user folder</p></dd>
+  <dt id="absolute-path">Absolute path</dt>
+  <dd>A path that starts at the root <code>/</code>, such as <code>/home/ada/code</code>, and means the same thing from anywhere.
+    <p class="avoid">Avoid: full path</p></dd>
+  <dt id="relative-path">Relative path</dt>
+  <dd>A path that starts from the current folder, such as <code>code/sandbox</code> or <code>../notes</code>.
+    <p class="avoid">Avoid: short path</p></dd>
+  <dt id="line-endings">Line endings</dt>
+  <dd>The invisible characters that end each line of text: LF in Linux and macOS, CRLF in Windows. A CRLF shell script fails in bash.
+    <p class="avoid">Avoid: newlines (ambiguous), carriage returns</p></dd>
+</dl>
+</section>
+<section>
+<h2 id="section-the-shell">The shell</h2>
+<dl class="glossary">
+  <dt id="shell">Shell</dt>
+  <dd>The program that reads the commands you type and runs them. WSL&#39;s Ubuntu uses bash; current macOS uses zsh.
+    <p class="avoid">Avoid: terminal (the terminal is the window), console</p></dd>
+  <dt id="prompt">Prompt</dt>
+  <dd>The text the shell prints when it is ready for a command, such as <code>ada@laptop:~/code$</code>. Do not type the <code>$</code>.
+    <p class="avoid">Avoid: command line (the line you type on), cursor</p></dd>
+  <dt id="path">PATH</dt>
+  <dd>The list of folders the shell searches, in order, to find a program when you type its name. WSL adds your Windows folders to the end of it by default.
+    <p class="avoid">Avoid: path (lowercase means a file location)</p></dd>
+  <dt id="sudo">sudo</dt>
+  <dd>A command that runs one other command as the superuser (root), after asking for your password.
+    <p class="avoid">Avoid: admin mode, root mode</p></dd>
+  <dt id="package-manager">Package manager</dt>
+  <dd>The tool that installs and updates software: <code>apt</code> on Ubuntu, Homebrew on your Mac.
+    <p class="avoid">Avoid: app store, installer</p></dd>
+  <dt id="pipe">Pipe</dt>
+  <dd>The <code>|</code> symbol, which sends one command&#39;s output into the next command as input.
+    <p class="avoid">Avoid: chain (a chain is <code>&amp;&amp;</code>), redirect</p></dd>
+  <dt id="redirect">Redirect</dt>
+  <dd><code>&gt;</code> writes a command&#39;s output to a file, replacing it; <code>&gt;&gt;</code> appends to it; <code>&lt;</code> feeds a file in as input.
+    <p class="avoid">Avoid: pipe, output to</p></dd>
+  <dt id="alias">Alias</dt>
+  <dd>A short name the shell expands into a longer command, defined with <code>alias name=&#39;command&#39;</code>, usually in <code>~/.bashrc</code>.
+    <p class="avoid">Avoid: shortcut, macro</p></dd>
+  <dt id="bashrc">~/.bashrc</dt>
+  <dd>The settings file bash reads when it starts an interactive shell that is not a login shell. Claude Code also reads it for aliases and functions.
+    <p class="avoid">Avoid: bash profile (that is a different file)</p></dd>
+  <dt id="gnu-tools">GNU tools</dt>
+  <dd>The Linux versions of core commands such as <code>ls</code>, <code>sed</code> and <code>grep</code>. Your Mac has BSD versions, whose flags sometimes differ.
+    <p class="avoid">Avoid: Linux commands (too broad)</p></dd>
+</dl>
+</section>
+<section>
+<h2 id="section-git-and-github">Git and GitHub</h2>
+<dl class="glossary">
+  <dt id="gh">gh</dt>
+  <dd>The GitHub CLI, GitHub&#39;s official command-line tool, used to sign Git in to GitHub and to work with pull requests and issues.
+    <p class="avoid">Avoid: GitHub client, hub</p></dd>
+  <dt id="credential-helper">Credential helper</dt>
+  <dd>A program Git asks for your GitHub login, such as <code>gh</code> or Git Credential Manager, so you are not asked for a password each time.
+    <p class="avoid">Avoid: keychain, password manager</p></dd>
+  <dt id="gitattributes">.gitattributes</dt>
+  <dd>A file in a repository that tells Git how to treat files, including which line endings to use when checking them out.
+    <p class="avoid">Avoid: git config (that is a different file)</p></dd>
+</dl>
+</section>
+<section>
+<h2 id="section-claude-code">Claude Code</h2>
+<dl class="glossary">
+  <dt id="claude-code">Claude Code</dt>
+  <dd>Anthropic&#39;s coding agent that runs in your terminal, reads your project, and runs commands and edits files with your permission.
+    <p class="avoid">Avoid: Claude CLI, the agent</p></dd>
+  <dt id="permission-prompt">Permission prompt</dt>
+  <dd>The question Claude Code asks before an action that needs approval, such as running a shell command, showing the exact command.
+    <p class="avoid">Avoid: popup, confirmation</p></dd>
+  <dt id="permission-rule">Permission rule</dt>
+  <dd>An <code>allow</code>, <code>ask</code> or <code>deny</code> entry in a Claude Code settings file that answers a permission prompt in advance, such as <code>Read(./.env)</code> under <code>deny</code>.
+    <p class="avoid">Avoid: whitelist, blacklist</p></dd>
+  <dt id="permission-mode">Permission mode</dt>
+  <dd>How Claude Code handles approvals for a whole session, such as Manual (the default), accept-edits or Plan. <code>Shift+Tab</code> cycles them.
+    <p class="avoid">Avoid: safety level</p></dd>
+  <dt id="skill">Skill</dt>
+  <dd>A folder with a <code>SKILL.md</code> file that gives Claude Code instructions for a task, available as a <code>/name</code> command. This course ships <code>/tutor</code>.
+    <p class="avoid">Avoid: plugin (a plugin can contain skills), custom command</p></dd>
+  <dt id="output-style">Output style</dt>
+  <dd>A setting that changes how Claude Code responds, such as Learning, where it explains its choices and leaves small pieces for you to write.
+    <p class="avoid">Avoid: persona, mode</p></dd>
+</dl>
+</section>
+</article>
+</main>
+<!-- site-footer -->
+<footer class="site-footer">
+  <p>Learn WSL: Claude Code in bash on Windows, the way it works on your Mac. <a href="https://github.com/acatlin/learn-wsl">Source on GitHub</a>.
+  Your progress is saved in this browser only.</p>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

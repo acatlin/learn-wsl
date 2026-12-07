@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4: Connect Git and GitHub inside WSL · Learn WSL</title>
+<meta name="description" content="Configure Linux Git, sign in to GitHub with the GitHub CLI, and keep line endings consistent across Windows and WSL.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body class="page-lesson">
+<!-- site-header -->
+<header class="site-header">
+  <a class="brand" href="../index.html">Learn WSL</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="../index.html#lessons">Lessons</a>
+    <a href="../reference/cheat-sheet.html">Cheat sheet</a>
+    <a href="../reference/glossary.html">Glossary</a>
+    <a href="../practice.html">Practice</a>
+    <a href="../tutor.html">AI tutor</a>
+    <a href="../resources.html">Resources</a>
+  </nav>
+</header>
+<!-- /site-header -->
+<main id="main">
+<article class="lesson">
+<header class="lesson-head">
+<p class="kicker">Lesson 4 of 9 · about 15 minutes</p>
+<h1>Connect Git and GitHub inside WSL</h1>
+<p class="subtitle">Linux Git is a separate install with its own settings. Give it your name, a GitHub login and sane line endings.</p>
+<p class="win"><strong>Your win:</strong> this course's repository is cloned into <code>~/code</code> by Linux Git, with <code>gh</code> signed in.</p>
+</header>
+
+<section>
+<h2>Git lives on each side</h2>
+<p>Installing a distro gives you a second file system, and "you will need to install Git on each file system that you intend to use it with." <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git#git-can-be-installed-on-windows-and-on-wsl">Microsoft: Git on WSL</a> Each side also reads its own settings: <code>%UserProfile%\.gitconfig</code> on Windows, <code>~/.gitconfig</code> in each distro. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git#commands-to-check-and-set-up-gcm-for-wsl">Microsoft: GCM for WSL</a> Claude Code in WSL uses the Linux side, so that is the one to set up.</p>
+</section>
+
+<section>
+<h2>Set up Git</h2>
+<ol class="steps" data-steps="l4-git">
+<li><p>Install or update Git. Ubuntu usually has it already. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git#installing-git">Microsoft: Installing Git</a></p>
+<div class="cmd"><pre><code>sudo apt update &amp;&amp; sudo apt install git
+git --version</code></pre></div></li>
+<li><p>Tell Git who you are. Use the same name and email as on your Mac so commits look the same from both machines. On the Mac, <code>git config --global user.email</code> shows what you use there.</p>
+<div class="cmd"><pre><code>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main</code></pre></div>
+<p><code>init.defaultBranch</code> names the first branch of new repositories. <a class="src" href="https://git-scm.com/docs/git-config">git-config</a> Check everything, and where each value came from:</p>
+<div class="cmd"><pre><code>git config --list --show-origin</code></pre></div></li>
+</ol>
+</section>
+
+<section>
+<h2>Sign in to GitHub with gh</h2>
+<p>The GitHub CLI, <code>gh</code>, signs Git in to GitHub, and Claude Code uses it for pull requests and issues. It is the same tool, with the same commands, as on your Mac. Install it in Ubuntu from GitHub's own package repository. The block below is copied from GitHub's instructions; read it before you paste it (<a href="0007-read-before-you-approve.html">Lesson 7</a> will make that easier). <a class="src" href="https://github.com/cli/cli/blob/trunk/docs/install_linux.md">GitHub CLI: Installing on Linux</a></p>
+<ol class="steps" data-steps="l4-gh">
+<li><div class="cmd"><pre><code>(type -p wget &gt;/dev/null || (sudo apt update &amp;&amp; sudo apt install wget -y)) \
+	&amp;&amp; sudo mkdir -p -m 755 /etc/apt/keyrings \
+	&amp;&amp; out=$(mktemp) &amp;&amp; wget -nv -O$out https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+	&amp;&amp; cat $out | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg &gt; /dev/null \
+	&amp;&amp; sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg \
+	&amp;&amp; sudo mkdir -p -m 755 /etc/apt/sources.list.d \
+	&amp;&amp; echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list &gt; /dev/null \
+	&amp;&amp; sudo apt update \
+	&amp;&amp; sudo apt install gh -y</code></pre></div>
+<p>In plain words: install <code>wget</code> if missing, download GitHub's signing key, tell apt about GitHub's repository, then install <code>gh</code>. Later, <code>sudo apt update &amp;&amp; sudo apt install gh</code> upgrades it.</p></li>
+<li><p>Sign in. Pick GitHub.com and HTTPS, say yes to authenticating Git, and choose the web browser. gh shows a one-time code; if no browser opens from WSL, open the address it prints in your Windows browser and type the code. <a class="src" href="https://cli.github.com/manual/gh_auth_login">gh auth login</a></p>
+<div class="cmd"><pre><code>gh auth login
+gh auth status</code></pre></div>
+<p>If Git still asks for a password later, <code>gh auth setup-git</code> configures Git to use gh as its credential helper. <a class="src" href="https://cli.github.com/manual/gh_auth_setup-git">gh auth setup-git</a></p></li>
+</ol>
+<div class="note why"><span class="note-title">Where the token lives</span>
+<p>gh stores your token in the system credential store and falls back to a plain text file when it cannot find one, which is common in WSL. <a class="src" href="https://cli.github.com/manual/gh_auth_login">gh auth login</a> <a class="src" href="https://github.com/cli/cli/issues/8954">gh issue #8954</a> That file sits in your Linux home, so keep your Linux account to yourself. Prefer tokens kept by Windows? Use Git Credential Manager instead (below).</p></div>
+<details>
+<summary>Alternative: share Windows credentials with Git Credential Manager</summary>
+<p>If Git for Windows is installed, its Git Credential Manager can serve Git inside WSL and keep tokens in the Windows Credential Manager. Find its path, then set it as Git's helper. Git for Windows 2.56 and later uses <code>ucrt64</code> in the path; 2.55 and earlier uses <code>mingw64</code>. <a class="src" href="https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/wsl.md">GCM: WSL</a></p>
+<div class="cmd"><pre><code>ls /mnt/c/Program\ Files/Git/*/bin/git-credential-manager.exe
+git config --global credential.helper "/mnt/c/Program\ Files/Git/mingw64/bin/git-credential-manager.exe"</code></pre></div>
+<p>Use the path the <code>ls</code> printed. Choose one helper: GCM or <code>gh auth setup-git</code>, not both. You can still install gh for pull requests.</p>
+</details>
+</section>
+
+<section>
+<h2>Line endings, settled once</h2>
+<p>Windows and Linux end lines differently, and Git can report a flood of changed files that differ only in line endings. Microsoft's advice is a <code>.gitattributes</code> file in the repository. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git#git-line-endings">Microsoft: Git line endings</a> This one line tells Git to treat text files as text and check them out with Linux endings: <a class="src" href="https://git-scm.com/docs/gitattributes">gitattributes</a></p>
+<div class="cmd" data-shell="file" data-file=".gitattributes"><pre><code>* text=auto eol=lf</code></pre></div>
+<p>Add it to repositories you share between Windows and WSL. This course's repository has one.</p>
+</section>
+
+<section>
+<h2>Clone this course into WSL</h2>
+<div class="cmd"><pre><code>mkdir -p ~/code &amp;&amp; cd ~/code
+git clone https://github.com/acatlin/learn-wsl.git
+cd learn-wsl
+bash scripts/check-setup.sh</code></pre></div>
+<p>The last line runs this course's setup checker. It reads your setup without changing anything and marks each item PASS, WARN or FAIL, with the lesson that fixes it. Claude Code will still show FAIL until <a href="0005-install-claude-code.html">Lesson 5</a>.</p>
+</section>
+
+<section id="check">
+<h2>Check yourself</h2>
+<div class="quiz" data-quiz="0004"><noscript><p>The quiz needs JavaScript.</p></noscript></div>
+<h3>Type it from memory</h3>
+<div class="drill" data-drill="0004"></div>
+</section>
+
+<section class="after">
+<div class="primary-source"><span class="note-title">Primary source</span>
+<p>Microsoft Learn, <a href="https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git">Get started using Git on WSL</a>; then the <a href="https://cli.github.com/manual/">GitHub CLI manual</a> for <code>gh</code>.</p></div>
+<div class="ask-tutor"><span class="note-title">Ask your tutor</span>
+<p>Ask about anything Git does that surprises you. <a href="../tutor.html">More tutor prompts</a></p>
+<div class="copyable"><pre>I'm setting up Git and GitHub inside WSL (Ubuntu), coming from a Mac. Here is what `git config --list --show-origin` and `gh auth status` print:
+[paste output here]
+Check my setup, explain anything odd, and tell me whether my repos will get the right line endings. Then ask me one question about where Git keeps its settings on Windows versus WSL.</pre></div></div>
+<p><button class="lesson-done" type="button" data-lesson="0004">Mark this lesson done</button></p>
+</section>
+</article>
+<!-- lesson-nav -->
+<nav class="lesson-nav" aria-label="Lesson sequence">
+  <a class="prev" href="0003-windows-linux-files.html">← Lesson 3: Share files between Windows and Linux</a>
+  <a class="next" href="0005-install-claude-code.html">Lesson 5: Install and run Claude Code in WSL →</a>
+</nav>
+<!-- /lesson-nav -->
+</main>
+<!-- site-footer -->
+<footer class="site-footer">
+  <p>Learn WSL: Claude Code in bash on Windows, the way it works on your Mac. <a href="https://github.com/acatlin/learn-wsl">Source on GitHub</a>.
+  Your progress is saved in this browser only.</p>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

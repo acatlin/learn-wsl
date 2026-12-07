@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup checklist · Learn WSL</title>
+<meta name="description" content="Every setup step from the Learn WSL course in order, with the check that proves each one worked.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body class="page-reference">
+<!-- site-header -->
+<header class="site-header">
+  <a class="brand" href="../index.html">Learn WSL</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="../index.html#lessons">Lessons</a>
+    <a href="../reference/cheat-sheet.html">Cheat sheet</a>
+    <a href="../reference/glossary.html">Glossary</a>
+    <a href="../practice.html">Practice</a>
+    <a href="../tutor.html">AI tutor</a>
+    <a href="../resources.html">Resources</a>
+  </nav>
+</header>
+<!-- /site-header -->
+<main id="main">
+<article class="reference">
+<header class="ref-head">
+<p class="kicker">Reference · printable</p>
+<h1>Setup checklist</h1>
+<p class="subtitle">The whole setup in order. Each step names the check that proves it worked, and the lesson that explains it.</p>
+</header>
+
+<p>Already done some of it? Run the checker inside WSL; it reports the same items as PASS, WARN or FAIL:</p>
+<div class="cmd"><pre><code>bash ~/code/learn-wsl/scripts/check-setup.sh</code></pre></div>
+
+<h2>Windows side</h2>
+<ol class="steps" data-steps="checklist-windows">
+<li><p><strong>WSL is installed and up to date.</strong> <code>wsl --update</code>, then <code>wsl --version</code> prints versions. (<a href="../lessons/0001-install-wsl.html">Lesson 1</a>)</p></li>
+<li><p><strong>A supported Ubuntu runs on WSL 2 and is the default.</strong> <code>wsl -l -v</code> shows <code>*</code> next to Ubuntu 22.04 or newer, VERSION 2. (<a href="../lessons/0001-install-wsl.html">Lesson 1</a>)</p></li>
+<li><p><strong>Windows Terminal opens Ubuntu by default, in <code>~/code</code>.</strong> A new tab, then <code>pwd</code>. (<a href="../lessons/0006-editor-and-terminal.html">Lesson 6</a>)</p></li>
+<li><p><strong>VS Code has the WSL extension.</strong> <code>code .</code> from Ubuntu shows <em>WSL: Ubuntu</em> at the bottom left. (<a href="../lessons/0006-editor-and-terminal.html">Lesson 6</a>)</p></li>
+<li><p><strong>Optional: a memory cap.</strong> <code>%UserProfile%\.wslconfig</code> with <code>[wsl2]</code> and <code>memory=</code>, then <code>wsl --shutdown</code>. (<a href="../lessons/0009-keep-wsl-healthy.html">Lesson 9</a>)</p></li>
+</ol>
+
+<h2>Inside Ubuntu</h2>
+<ol class="steps" data-steps="checklist-linux">
+<li><p><strong>Packages are current.</strong> <code>sudo apt update &amp;&amp; sudo apt upgrade</code> finishes without errors. (<a href="../lessons/0001-install-wsl.html">Lesson 1</a>)</p></li>
+<li><p><strong>Projects live in Linux.</strong> <code>~/code</code> exists; nothing you work on lives under <code>/mnt/c</code>. (<a href="../lessons/0003-windows-linux-files.html">Lesson 3</a>)</p></li>
+<li><p><strong>Git knows who you are.</strong> <code>git config --global user.name</code> and <code>user.email</code> print the same values as on your Mac. (<a href="../lessons/0004-git-and-github.html">Lesson 4</a>)</p></li>
+<li><p><strong>gh is signed in.</strong> <code>gh auth status</code> shows your account. (<a href="../lessons/0004-git-and-github.html">Lesson 4</a>)</p></li>
+<li><p><strong>Claude Code is the Linux copy.</strong> <code>command -v claude</code> prints <code>/home/…/.local/bin/claude</code>, and <code>claude doctor</code> reports no errors. (<a href="../lessons/0005-install-claude-code.html">Lesson 5</a>)</p></li>
+<li><p><strong>Claude Code is signed in.</strong> <code>claude</code> starts without asking you to log in. (<a href="../lessons/0005-install-claude-code.html">Lesson 5</a>)</p></li>
+<li><p><strong>Secrets are off limits.</strong> Your projects' <code>.claude/settings.json</code> denies <code>Read(./.env)</code>. (<a href="../lessons/0007-read-before-you-approve.html">Lesson 7</a>)</p></li>
+<li><p><strong>Mac habits work.</strong> <code>open .</code>, <code>pbcopy</code> and <code>pbpaste</code> are aliases in <code>~/.bashrc</code>. (<a href="../lessons/0008-feel-like-your-mac.html">Lesson 8</a>)</p></li>
+<li><p><strong>You have a backup.</strong> <code>wsl --export</code> made a <code>.tar</code> file, and you know where it is. (<a href="../lessons/0009-keep-wsl-healthy.html">Lesson 9</a>)</p></li>
+</ol>
+</article>
+</main>
+<!-- site-footer -->
+<footer class="site-footer">
+  <p>Learn WSL: Claude Code in bash on Windows, the way it works on your Mac. <a href="https://github.com/acatlin/learn-wsl">Source on GitHub</a>.
+  Your progress is saved in this browser only.</p>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

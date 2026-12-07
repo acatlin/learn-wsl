@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources · Learn WSL</title>
+<meta name="description" content="Trusted sources and communities for learning WSL, bash and Claude Code.">
+<link rel="stylesheet" href="assets/css/course.css">
+<script src="assets/js/course.js" defer></script>
+</head>
+<body class="page-resources">
+<!-- generated from markdown by tools/build.ts: edit the .md file, not this page -->
+<!-- site-header -->
+<header class="site-header">
+  <a class="brand" href="index.html">Learn WSL</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html#lessons">Lessons</a>
+    <a href="reference/cheat-sheet.html">Cheat sheet</a>
+    <a href="reference/glossary.html">Glossary</a>
+    <a href="practice.html">Practice</a>
+    <a href="tutor.html">AI tutor</a>
+    <a href="resources.html" aria-current="page">Resources</a>
+  </nav>
+</header>
+<!-- /site-header -->
+<main id="main">
+<article class="reference resources">
+<header class="ref-head">
+<p class="kicker">Learn more</p>
+<h1>WSL and Claude Code Resources</h1>
+<p class="subtitle">Sources this course is built on, and places to ask people when you get stuck.</p>
+</header>
+<h2 id="knowledge">Knowledge</h2>
+<h3 id="wsl-microsoft-primary">WSL (Microsoft, primary)</h3>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/windows/wsl/install" rel="noopener">Microsoft Learn: How to install Linux on Windows with WSL</a>
+The official install guide, kept current by the WSL team. Use for: <code>wsl --install</code>, choosing a distro, <code>--web-download</code> when installs hang.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands" rel="noopener">Microsoft Learn: Basic commands for WSL</a>
+Every <code>wsl.exe</code> option with examples. Use for: listing, default distro, <code>--set-version</code>, <code>--shutdown</code>, <code>--export</code>/<code>--import</code>, <code>--unregister</code>.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows/wsl/setup/environment" rel="noopener">Microsoft Learn: Set up a WSL development environment</a>
+First-run walkthrough. Use for: Linux user name and password (and resetting it), keeping packages updated, Windows Terminal.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows/wsl/filesystems" rel="noopener">Microsoft Learn: Working across Windows and Linux file systems</a>
+How <code>/mnt/c</code> and <code>\\wsl$</code> work, and why projects belong in Linux. Use for: file sharing, interop, case sensitivity, <code>explorer.exe .</code>.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows/wsl/wsl-config" rel="noopener">Microsoft Learn: Advanced settings configuration in WSL</a>
+<code>.wslconfig</code> and <code>wsl.conf</code> reference. Use for: memory and processor limits, systemd, the 8-second rule, interop and default user settings.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows/wsl/networking" rel="noopener">Microsoft Learn: Accessing network applications with WSL</a>
+NAT and mirrored networking. Use for: reaching a Linux dev server from Windows on <code>localhost</code>.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows/wsl/disk-space" rel="noopener">Microsoft Learn: How to manage WSL disk space</a>
+The virtual disk and its size limit. Use for: &quot;out of disk space&quot; errors, finding the <code>.vhdx</code> file.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows/wsl/troubleshooting" rel="noopener">Microsoft Learn: Troubleshooting WSL</a>
+Known errors with fixes. Use for: installation failures, virtualization errors such as 0x80370102.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git" rel="noopener">Microsoft Learn: Get started using Git on WSL</a>
+Git on both sides of the bridge. Use for: Git Credential Manager, line endings, <code>.gitattributes</code>.</li>
+</ul>
+<h3 id="claude-code-anthropic-primary">Claude Code (Anthropic, primary)</h3>
+<ul>
+<li><a href="https://code.claude.com/docs/en/setup" rel="noopener">Claude Code: Advanced setup</a>
+Install, verify, authenticate and update. Use for: system requirements, the WSL install note, <code>claude doctor</code>.</li>
+<li><a href="https://code.claude.com/docs/en/troubleshoot-install" rel="noopener">Claude Code: Troubleshoot installation and login</a>
+Error-by-error fixes. Use for: <code>command not found</code>, PATH, WSL1 <code>Exec format error</code>, npm in WSL, login from WSL2.</li>
+<li><a href="https://code.claude.com/docs/en/troubleshooting" rel="noopener">Claude Code: Troubleshooting</a>
+Runtime problems. Use for: slow or incomplete search results on WSL, getting more help.</li>
+<li><a href="https://code.claude.com/docs/en/permissions" rel="noopener">Claude Code: Configure permissions</a>
+How prompts, modes and rules work. Use for: allow and deny rules, compound commands, what counts as read-only.</li>
+<li><a href="https://code.claude.com/docs/en/settings" rel="noopener">Claude Code: Settings files and precedence</a>
+Where settings live and which wins. Use for: user, project and local settings, keeping secrets out of reach.</li>
+<li><a href="https://code.claude.com/docs/en/interactive-mode" rel="noopener">Claude Code: Interactive mode</a> and <a href="https://code.claude.com/docs/en/terminal-config" rel="noopener">Terminal configuration</a>
+Keyboard shortcuts and terminal setup. Use for: <code>Alt+V</code> image paste on WSL, newlines in prompts, permission-mode cycling.</li>
+<li><a href="https://code.claude.com/docs/en/tools-reference" rel="noopener">Claude Code: Tools reference</a> and <a href="https://code.claude.com/docs/en/env-vars" rel="noopener">Environment variables</a>
+How the Bash tool runs commands. Use for: which shell Claude uses, what it reads from <code>~/.bashrc</code>, <code>CLAUDE_CODE_SHELL</code>.</li>
+<li><a href="https://code.claude.com/docs/en/output-styles" rel="noopener">Claude Code: Output styles</a> and <a href="https://code.claude.com/docs/en/skills" rel="noopener">Skills</a>
+Changing how Claude responds, and packaging instructions as commands. Use for: the Learning style, this course&#39;s <code>/tutor</code> skill.</li>
+</ul>
+<h3 id="shell-tools-and-git">Shell, tools and Git</h3>
+<ul>
+<li><a href="https://ubuntu.com/tutorials/command-line-for-beginners" rel="noopener">Ubuntu: The Linux command line for beginners</a>
+Canonical&#39;s hands-on tutorial. Use for: first steps with paths, files, <code>sudo</code> and pipes.</li>
+<li><a href="https://linuxcommand.org/tlcl.php" rel="noopener">William Shotts: <em>The Linux Command Line</em> (free book)</a>
+Thorough, friendly book-length course. Use for: going deeper than this course on bash, permissions, scripting.</li>
+<li><a href="https://www.gnu.org/software/bash/manual/html_node/index.html" rel="noopener">GNU Bash Reference Manual</a>
+The definitive reference. Use for: startup files, aliases, pipelines, lists, redirections, quoting, history keys.</li>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/index.html" rel="noopener">GNU Coreutils manual</a> and <a href="https://www.gnu.org/software/sed/manual/sed.html" rel="noopener">GNU sed manual</a>
+The GNU versions of <code>ls</code>, <code>cp</code>, <code>sed</code> and friends that WSL uses. Use for: flags that differ from your Mac.</li>
+<li><a href="https://github.com/apple-oss-distributions/text_cmds/blob/main/sed/sed.1" rel="noopener">Apple open source: macOS <code>sed(1)</code></a>
+The BSD <code>sed</code> that ships with macOS. Use for: comparing <code>-i</code> behaviour with GNU sed.</li>
+<li><a href="https://support.apple.com/en-us/102360" rel="noopener">Apple: Use zsh as the default shell on your Mac</a>
+Apple&#39;s note on zsh. Use for: why your Mac uses zsh while WSL uses bash.</li>
+<li><a href="https://explainshell.com/" rel="noopener">explainshell.com</a>
+Paste a command and see each part matched to its manual page. Use for: decoding a command before you approve it.</li>
+<li><a href="https://www.shellcheck.net/" rel="noopener">ShellCheck</a>
+Finds bugs in shell scripts. Use for: checking scripts you or Claude write.</li>
+<li><a href="https://git-scm.com/book/en/v2" rel="noopener">Pro Git (free book)</a>, <a href="https://git-scm.com/docs/git-config" rel="noopener">git-config</a> and <a href="https://git-scm.com/docs/gitattributes" rel="noopener">gitattributes</a>
+Git&#39;s own documentation. Use for: configuration, line-ending attributes, anything beyond the basics.</li>
+<li><a href="https://cli.github.com/manual/" rel="noopener">GitHub CLI manual</a> and <a href="https://github.com/cli/cli/blob/trunk/docs/install_linux.md" rel="noopener">Installing gh on Linux</a>
+Official <code>gh</code> docs. Use for: <code>gh auth login</code>, <code>gh auth setup-git</code>, the apt repository.</li>
+<li><a href="https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/wsl.md" rel="noopener">Git Credential Manager: WSL</a>
+Sharing Windows credentials with Git in WSL. Use for: the GCM path and setup.</li>
+</ul>
+<h3 id="editor-and-terminal">Editor and terminal</h3>
+<ul>
+<li><a href="https://code.visualstudio.com/docs/remote/wsl" rel="noopener">VS Code: Developing in WSL</a> and <a href="https://code.visualstudio.com/docs/remote/wsl-tutorial" rel="noopener">the WSL tutorial</a>
+The WSL extension explained. Use for: <code>code .</code>, where extensions run, troubleshooting.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows/terminal/" rel="noopener">Windows Terminal documentation</a>
+Profiles, actions and settings. Use for: default profile, starting directory, copy and paste keys.</li>
+</ul>
+<h3 id="releases-and-learning-science">Releases and learning science</h3>
+<ul>
+<li><a href="https://ubuntu.com/about/release-cycle" rel="noopener">Ubuntu release cycle</a>
+Support dates for each Ubuntu release. Use for: deciding whether a distro is too old.</li>
+<li><a href="https://bjorklab.psych.ucla.edu/research/" rel="noopener">Bjork Learning and Forgetting Lab: research</a>
+Desirable difficulties, spacing and retrieval. Use for: why the course quizzes you from memory and spaces practice.</li>
+</ul>
+<h2 id="wisdom-communities">Wisdom (Communities)</h2>
+<ul>
+<li><a href="https://github.com/microsoft/WSL/discussions" rel="noopener">WSL on GitHub: Discussions</a> and <a href="https://github.com/microsoft/WSL/issues" rel="noopener">Issues</a>
+Where the WSL team and users meet. Use for: searching an exact error code before anything else, and reporting bugs with <code>wsl --version</code> output.</li>
+<li><a href="https://askubuntu.com/questions/tagged/wsl" rel="noopener">Ask Ubuntu: questions tagged wsl</a> and <a href="https://superuser.com/questions/tagged/windows-subsystem-for-linux" rel="noopener">Super User: windows-subsystem-for-linux</a>
+Moderated Q&amp;A with voted answers. Use for: &quot;how do I…&quot; questions; search first, then ask with exact commands and output.</li>
+<li><a href="https://unix.stackexchange.com/questions/tagged/bash" rel="noopener">Unix &amp; Linux Stack Exchange: bash</a>
+Deep shell expertise. Use for: scripting and quoting questions that are not WSL-specific.</li>
+<li><a href="https://github.com/anthropics/claude-code/issues" rel="noopener">Claude Code on GitHub: Issues</a>
+Anthropic&#39;s public tracker. Use for: checking whether a Claude Code problem is known, and reporting one (or run <code>/feedback</code> inside Claude Code).</li>
+<li><a href="https://www.anthropic.com/discord" rel="noopener">Anthropic Discord</a>
+Anthropic&#39;s community server. Use for: asking other Claude Code users how they work.</li>
+<li><a href="https://www.reddit.com/r/ClaudeCode/" rel="noopener">r/ClaudeCode</a> and <a href="https://www.reddit.com/r/bashonubuntuonwindows/" rel="noopener">r/bashonubuntuonwindows</a>
+Reddit communities for Claude Code and for WSL. Unofficial and less moderated: weigh advice against the docs. Use for: workflows, tips and &quot;is this normal?&quot; questions.</li>
+</ul>
+<h2 id="gaps">Gaps</h2>
+<ul>
+<li>No official page compares macOS and WSL side by side. This course&#39;s Mac vs WSL page fills it from primary sources for each side; check those links when something seems off.</li>
+<li>No official guide to clipboard helpers (<code>pbcopy</code>, <code>pbpaste</code>) in WSL. The aliases in Lesson 8 were tested on Windows 11; report problems on the course repository.</li>
+<li>WSL virtual machine start-up failures (for example <code>HCS_E_CONNECTION_TIMEOUT</code>) have no dedicated Microsoft page. The WSL issue tracker is the best source.</li>
+</ul>
+
+</article>
+</main>
+<!-- site-footer -->
+<footer class="site-footer">
+  <p>Learn WSL: Claude Code in bash on Windows, the way it works on your Mac. <a href="https://github.com/acatlin/learn-wsl">Source on GitHub</a>.
+  Your progress is saved in this browser only.</p>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6: Wire up Windows Terminal and VS Code · Learn WSL</title>
+<meta name="description" content="Make Ubuntu the default Windows Terminal tab, learn its copy and paste keys, and open WSL folders in VS Code with the WSL extension.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body class="page-lesson">
+<!-- site-header -->
+<header class="site-header">
+  <a class="brand" href="../index.html">Learn WSL</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="../index.html#lessons">Lessons</a>
+    <a href="../reference/cheat-sheet.html">Cheat sheet</a>
+    <a href="../reference/glossary.html">Glossary</a>
+    <a href="../practice.html">Practice</a>
+    <a href="../tutor.html">AI tutor</a>
+    <a href="../resources.html">Resources</a>
+  </nav>
+</header>
+<!-- /site-header -->
+<main id="main">
+<article class="lesson">
+<header class="lesson-head">
+<p class="kicker">Lesson 6 of 9 · about 10 minutes</p>
+<h1>Wire up Windows Terminal and VS Code</h1>
+<p class="subtitle">Two Windows apps, set up so they open straight into Linux.</p>
+<p class="win"><strong>Your win:</strong> a new terminal tab opens Ubuntu in <code>~/code</code>, and <code>code .</code> opens a VS Code window connected to WSL.</p>
+</header>
+
+<section>
+<h2>Windows Terminal: Ubuntu by default</h2>
+<p>Windows Terminal is the Windows counterpart to Terminal or iTerm2 on your Mac: tabs, panes, profiles. It comes with Windows 11 and is in the Microsoft Store. Each WSL distro gets its own profile.</p>
+<ol class="steps" data-steps="l6-terminal">
+<li><p>Open Windows Terminal, press <kbd>Ctrl</kbd>+<kbd>,</kbd> for Settings, and under <strong>Startup</strong> set <strong>Default profile</strong> to your Ubuntu. New tabs (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>) now open Ubuntu. <a class="src" href="https://learn.microsoft.com/en-us/windows/terminal/customize-settings/startup#default-profile">Windows Terminal: Default profile</a></p></li>
+<li><p>Make tabs start in your code folder. In Settings, choose your Ubuntu profile, then <strong>Starting directory</strong>. For WSL, Microsoft gives this format (your distro name and Linux user name): <a class="src" href="https://learn.microsoft.com/en-us/windows/terminal/customize-settings/profile-general#starting-directory">Windows Terminal: Starting directory</a></p>
+<div class="cmd" data-shell="file" data-file="Starting directory"><pre><code>\\wsl$\Ubuntu\home\ada\code</code></pre></div></li>
+<li><p>Open a new tab and check: <code>pwd</code> should print <code>/home/ada/code</code>.</p></li>
+</ol>
+</section>
+
+<section>
+<h2>Copy and paste without surprises</h2>
+<table>
+<thead><tr><th scope="col">Keys</th><th scope="col">In Windows Terminal</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>Copies if text is selected. With no selection, the keys go to the program: in bash, that stops the running command. <a class="src" href="https://learn.microsoft.com/en-us/windows/terminal/customize-settings/actions#copy">Windows Terminal: Copy</a></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Copy and paste, always. Use these when in doubt.</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>Pastes text.</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>A new line in a Claude Code prompt (Windows Terminal 1.25 or later). Elsewhere use <kbd>Ctrl</kbd>+<kbd>J</kbd>, or type <code>\</code> then <kbd>Enter</kbd>. <a class="src" href="https://code.claude.com/docs/en/terminal-config#enter-multiline-prompts">Claude Code: Multiline prompts</a></td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>V</kbd></td><td>Pastes an <em>image</em> into Claude Code on WSL, such as a screenshot (<kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>). <a class="src" href="https://code.claude.com/docs/en/interactive-mode#keyboard-shortcuts">Claude Code: Keyboard shortcuts</a></td></tr>
+</tbody>
+</table>
+<div class="note mac"><span class="note-title">On your Mac</span>
+<p>There <kbd>⌘</kbd>+<kbd>C</kbd> copies and <kbd>Ctrl</kbd>+<kbd>C</kbd> interrupts, so they never collide. In Windows Terminal both live on <kbd>Ctrl</kbd>; the selection decides which you get.</p></div>
+</section>
+
+<section>
+<h2>VS Code, connected to WSL</h2>
+<p>VS Code runs on Windows but can work inside WSL: its WSL extension "runs commands and other extensions directly in WSL", so you edit Linux files without path or line-ending trouble. <a class="src" href="https://code.visualstudio.com/docs/remote/wsl">VS Code: Developing in WSL</a></p>
+<ol class="steps" data-steps="l6-vscode">
+<li><p>Install VS Code on Windows (not inside Ubuntu), then install the <a href="https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl">WSL extension</a>.</p></li>
+<li><p>From a project folder in Ubuntu, open it. The first time, VS Code fetches the parts it needs inside WSL; that happens once.</p>
+<div class="cmd"><pre><code>cd ~/code/learn-wsl
+code .</code></pre></div></li>
+<li><p>Check the green indicator at the bottom left: it should say <strong>WSL: Ubuntu</strong>. Open <strong>Terminal &gt; New Terminal</strong>: it runs in WSL, so you can start <code>claude</code> right there. From Windows, <kbd>F1</kbd> then <strong>WSL: Connect to WSL</strong> does the same.</p></li>
+</ol>
+<p>Extensions run in one of two places. Themes and other look-and-feel extensions stay on Windows; most others are installed inside WSL, and the Extensions view groups them by where they are installed. <a class="src" href="https://code.visualstudio.com/docs/remote/wsl#_managing-extensions">VS Code: Managing extensions</a></p>
+<p class="sidenote">Why not open <code>\\wsl.localhost\…</code> folders in plain VS Code? That works for a quick look, but then the extensions, Git and terminal all run on Windows and reach across the bridge. The WSL extension keeps them in Linux, next to the files.</p>
+</section>
+
+<section id="check">
+<h2>Check yourself</h2>
+<div class="quiz" data-quiz="0006"><noscript><p>The quiz needs JavaScript.</p></noscript></div>
+<h3>Type it from memory</h3>
+<div class="drill" data-drill="0006"></div>
+</section>
+
+<section class="after">
+<div class="primary-source"><span class="note-title">Primary source</span>
+<p>VS Code docs, <a href="https://code.visualstudio.com/docs/remote/wsl">Developing in WSL</a>, and its <a href="https://code.visualstudio.com/docs/remote/wsl-tutorial">step-by-step tutorial</a>. For the terminal, Microsoft's <a href="https://learn.microsoft.com/en-us/windows/terminal/">Windows Terminal documentation</a>.</p></div>
+<div class="ask-tutor"><span class="note-title">Ask your tutor</span>
+<p>Ask about any key or setting that behaves differently from your Mac. <a href="../tutor.html">More tutor prompts</a></p>
+<div class="copyable"><pre>I'm moving from macOS Terminal and VS Code to Windows Terminal and VS Code with WSL. List the five keyboard habits from macOS most likely to trip me up in Windows Terminal and VS Code connected to WSL, with what to press instead. Then quiz me on them one at a time.</pre></div></div>
+<p><button class="lesson-done" type="button" data-lesson="0006">Mark this lesson done</button></p>
+</section>
+</article>
+<!-- lesson-nav -->
+<nav class="lesson-nav" aria-label="Lesson sequence">
+  <a class="prev" href="0005-install-claude-code.html">← Lesson 5: Install and run Claude Code in WSL</a>
+  <a class="next" href="0007-read-before-you-approve.html">Lesson 7: Read a command before you approve it →</a>
+</nav>
+<!-- /lesson-nav -->
+</main>
+<!-- site-footer -->
+<footer class="site-footer">
+  <p>Learn WSL: Claude Code in bash on Windows, the way it works on your Mac. <a href="https://github.com/acatlin/learn-wsl">Source on GitHub</a>.
+  Your progress is saved in this browser only.</p>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

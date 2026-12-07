@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5: Install and run Claude Code in WSL · Learn WSL</title>
+<meta name="description" content="Read the installer, install Claude Code inside Ubuntu, sign in from WSL, and check that the Linux copy is the one that runs.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body class="page-lesson">
+<!-- site-header -->
+<header class="site-header">
+  <a class="brand" href="../index.html">Learn WSL</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="../index.html#lessons">Lessons</a>
+    <a href="../reference/cheat-sheet.html">Cheat sheet</a>
+    <a href="../reference/glossary.html">Glossary</a>
+    <a href="../practice.html">Practice</a>
+    <a href="../tutor.html">AI tutor</a>
+    <a href="../resources.html">Resources</a>
+  </nav>
+</header>
+<!-- /site-header -->
+<main id="main">
+<article class="lesson">
+<header class="lesson-head">
+<p class="kicker">Lesson 5 of 9 · about 12 minutes</p>
+<h1>Install and run Claude Code in WSL</h1>
+<p class="subtitle">One command installs it. The skill is knowing which copy of <code>claude</code> you are running.</p>
+<p class="win"><strong>Your win:</strong> <code>command -v claude</code> points into your Linux home, and Claude answers a question about this course's own setup script.</p>
+</header>
+
+<section>
+<h2>Inside WSL, not beside it</h2>
+<p>Claude Code runs natively on Windows too, so be deliberate: "You install and launch <code>claude</code> inside the WSL terminal, not from PowerShell or CMD." <a class="src" href="https://code.claude.com/docs/en/setup#install-in-wsl">Claude Code: Install in WSL</a> Inside WSL 2 it runs its commands in bash, works on Linux files at full speed, and supports sandboxed command execution, which native Windows does not. <a class="src" href="https://code.claude.com/docs/en/setup#set-up-on-windows">Claude Code: Set up on Windows</a></p>
+<p>Before you start, check the requirements: Ubuntu 20.04 or newer, 4 GB of RAM or more, and a paid Claude plan or Console account (the free plan does not include Claude Code). <a class="src" href="https://code.claude.com/docs/en/setup#system-requirements">Claude Code: System requirements</a></p>
+<p class="sidenote">On your Mac you ran the same <code>curl … | bash</code> line. Same installer, same <code>~/.local/bin/claude</code>, same settings files: that is the point of doing this in WSL.</p>
+</section>
+
+<section>
+<h2>Read before you pipe</h2>
+<p>The install command downloads a script and hands it straight to <code>bash</code>. It is good practice to read such a script first. Pipe it to <code>less</code> instead (<kbd>Space</kbd> pages, <kbd>q</kbd> quits):</p>
+<div class="cmd"><pre><code>curl -fsSL https://claude.ai/install.sh | less</code></pre></div>
+<p><code>curl</code> downloads; <code>-f</code> fails on HTTP errors instead of saving an error page, <code>-s</code> hides the progress bar, <code>-S</code> still shows errors, and <code>-L</code> follows redirects (<code>curl --help all</code> lists them). <code>|</code>, the <a href="../reference/glossary.html#pipe">pipe</a>, sends one command's output into the next. You will not follow every line, and you don't need to: notice that it downloads a release manifest, checks a checksum, and installs into your home folder without <code>sudo</code>.</p>
+</section>
+
+<section>
+<h2>Install</h2>
+<ol class="steps" data-steps="l5-install">
+<li><p>In Ubuntu, run the installer from Anthropic's docs. <a class="src" href="https://code.claude.com/docs/en/setup#install-claude-code">Claude Code: Install</a></p>
+<div class="cmd"><pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre></div></li>
+<li><p>Check the version, and which file runs when you type <code>claude</code>:</p>
+<div class="cmd"><pre><code>claude --version
+command -v claude</code></pre></div>
+<div class="cmd" data-shell="out"><pre><code>2.1.211 (Claude Code)
+/home/ada/.local/bin/claude</code></pre></div>
+<p>Your version will differ. The path should be in your Linux home. <a class="src" href="https://code.claude.com/docs/en/setup#verify-your-installation">Claude Code: Verify your installation</a></p></li>
+<li><p>If bash says <code>claude: command not found</code>, the install folder is not on your <a href="../reference/glossary.html#path">PATH</a>. Add it once, then reload your settings: <a class="src" href="https://code.claude.com/docs/en/troubleshoot-install#verify-your-path">Claude Code: Verify your PATH</a></p>
+<div class="cmd"><pre><code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc
+source ~/.bashrc</code></pre></div>
+<p><code>&gt;&gt;</code> appends to the file. One <code>&gt;</code> would replace it; <a href="0007-read-before-you-approve.html">Lesson 7</a> comes back to that.</p></li>
+<li><p>Run the read-only health check. It prints installation and settings diagnostics without starting a session. <a class="src" href="https://code.claude.com/docs/en/setup#verify-your-installation">Claude Code: Verify your installation</a></p>
+<div class="cmd"><pre><code>claude doctor</code></pre></div></li>
+</ol>
+<div class="note warn"><span class="note-title">A path that starts with /mnt/c is the Windows copy</span>
+<p>WSL adds your Windows PATH to Linux by default, so a Windows install can answer to <code>claude</code>, <code>node</code> or <code>npm</code>. "Paths starting with <code>/mnt/c/</code> are Windows binaries, while Linux paths start with <code>/usr/</code>" (or your home). <a class="src" href="https://code.claude.com/docs/en/troubleshoot-install#npm-install-errors-in-wsl">Claude Code: npm install errors in WSL</a> If <code>command -v claude</code> shows <code>/mnt/c/…</code>, install the Linux copy as above and make sure <code>~/.local/bin</code> comes first on your PATH. Do not turn off Windows PATH importing to fix it; that breaks running Windows programs from WSL.</p></div>
+</section>
+
+<section>
+<h2>Sign in from WSL</h2>
+<p>Go to a project and start Claude Code. The first run walks you through signing in with your browser. <a class="src" href="https://code.claude.com/docs/en/setup#authenticate">Claude Code: Authenticate</a></p>
+<div class="cmd"><pre><code>cd ~/code/learn-wsl
+claude</code></pre></div>
+<p>If no browser opens, or the browser ends on a <code>localhost</code> connection error, you can still finish: <a class="src" href="https://code.claude.com/docs/en/troubleshoot-install#oauth-login-fails-in-wsl2-ssh-or-containers">Claude Code: Login fails in WSL2</a></p>
+<ol class="steps" data-steps="l5-login">
+<li><p>At the login prompt, press <kbd>c</kbd> to copy the login URL.</p></li>
+<li><p>Paste the URL into your Windows browser and sign in. The browser shows a code.</p></li>
+<li><p>Paste the code at the <code>Paste code here</code> prompt. If <kbd>Ctrl</kbd>+<kbd>V</kbd> does nothing, try right-click or <kbd>Shift</kbd>+<kbd>Insert</kbd>, or quit and run <code>claude auth login</code>, which reads the code from standard input.</p></li>
+</ol>
+</section>
+
+<section>
+<h2>Your first question</h2>
+<p>With Claude Code running in <code>~/code/learn-wsl</code>, ask it about the course's checker:</p>
+<div class="cmd" data-shell="claude"><pre><code>What does scripts/check-setup.sh check, and which of its checks would fail on my machine right now? Don't change any files.</code></pre></div>
+<p>Watch the permission prompts as it works: Claude asks before running commands. Approving them well is <a href="0007-read-before-you-approve.html">Lesson 7</a>. Native installs update themselves in the background. <a class="src" href="https://code.claude.com/docs/en/setup#update-claude-code">Claude Code: Update</a></p>
+</section>
+
+<section id="check">
+<h2>Check yourself</h2>
+<div class="quiz" data-quiz="0005"><noscript><p>The quiz needs JavaScript.</p></noscript></div>
+<h3>Type it from memory</h3>
+<div class="drill" data-drill="0005"></div>
+</section>
+
+<section class="after">
+<div class="primary-source"><span class="note-title">Primary source</span>
+<p>Anthropic, <a href="https://code.claude.com/docs/en/setup">Claude Code: Advanced setup</a> for installing, and <a href="https://code.claude.com/docs/en/troubleshoot-install">Troubleshoot installation and login</a> for every error message you might meet, WSL ones included.</p></div>
+<div class="ask-tutor"><span class="note-title">Ask your tutor</span>
+<p>You now have the best tutor installed. Ask Claude Code itself, in this folder: <a href="../tutor.html">More tutor prompts</a></p>
+<div class="copyable"><pre>I just installed Claude Code inside WSL (Ubuntu). Run `command -v claude`, `claude --version` and `echo $PATH`, then explain in plain words which copy of claude I'm running, why ~/.local/bin matters, and whether any Windows paths in my PATH could cause trouble. Then ask me two questions to check I followed.</pre></div></div>
+<p><button class="lesson-done" type="button" data-lesson="0005">Mark this lesson done</button></p>
+</section>
+</article>
+<!-- lesson-nav -->
+<nav class="lesson-nav" aria-label="Lesson sequence">
+  <a class="prev" href="0004-git-and-github.html">← Lesson 4: Connect Git and GitHub inside WSL</a>
+  <a class="next" href="0006-editor-and-terminal.html">Lesson 6: Wire up Windows Terminal and VS Code →</a>
+</nav>
+<!-- /lesson-nav -->
+</main>
+<!-- site-footer -->
+<footer class="site-footer">
+  <p>Learn WSL: Claude Code in bash on Windows, the way it works on your Mac. <a href="https://github.com/acatlin/learn-wsl">Source on GitHub</a>.
+  Your progress is saved in this browser only.</p>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

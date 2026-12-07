@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac vs WSL · Learn WSL</title>
+<meta name="description" content="Side by side: how your Mac and WSL on Windows differ for the shell, tools, files, clipboard, Git and Claude Code.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body class="page-reference">
+<!-- site-header -->
+<header class="site-header">
+  <a class="brand" href="../index.html">Learn WSL</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="../index.html#lessons">Lessons</a>
+    <a href="../reference/cheat-sheet.html">Cheat sheet</a>
+    <a href="../reference/glossary.html">Glossary</a>
+    <a href="../practice.html">Practice</a>
+    <a href="../tutor.html">AI tutor</a>
+    <a href="../resources.html">Resources</a>
+  </nav>
+</header>
+<!-- /site-header -->
+<main id="main">
+<article class="reference">
+<header class="ref-head">
+<p class="kicker">Reference</p>
+<h1>Mac vs WSL</h1>
+<p class="subtitle">What carries over unchanged, what differs, and what to type instead.</p>
+</header>
+
+<section>
+<h2>The same on both</h2>
+<p>The Claude Code installer (<code>curl -fsSL https://claude.ai/install.sh | bash</code>) and its home, <code>~/.local/bin/claude</code>; Claude Code's settings files (<code>~/.claude/settings.json</code>, <code>.claude/settings.json</code>, <code>CLAUDE.md</code>); Git and <code>gh</code> commands; pipes, redirects and everyday commands like <code>ls</code>, <code>cd</code>, <code>grep</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>; forward-slash paths and <code>~</code>. <a class="src" href="https://code.claude.com/docs/en/setup">Claude Code: Setup</a> <a class="src" href="https://code.claude.com/docs/en/settings">Claude Code: Settings</a></p>
+</section>
+
+<section>
+<h2>Different</h2>
+<table class="compare">
+<thead><tr><th scope="col">Topic</th><th scope="col">Your Mac</th><th scope="col">WSL (Ubuntu)</th><th scope="col">Source</th></tr></thead>
+<tbody>
+<tr><td>Interactive shell</td><td>zsh</td><td>bash</td><td><a class="src" href="https://support.apple.com/en-us/102360">Apple</a></td></tr>
+<tr><td>Shell settings file</td><td><code>~/.zshrc</code></td><td><code>~/.bashrc</code></td><td><a class="src" href="https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html">Bash</a></td></tr>
+<tr><td>Shell Claude Code uses</td><td>zsh (your <code>$SHELL</code>)</td><td>bash (your <code>$SHELL</code>)</td><td><a class="src" href="https://code.claude.com/docs/en/env-vars">Claude Code</a></td></tr>
+<tr><td>Core tools</td><td>BSD <code>sed</code>, <code>ls</code>, <code>date</code>…</td><td>GNU versions</td><td><a class="src" href="https://www.gnu.org/software/coreutils/manual/html_node/index.html">GNU</a></td></tr>
+<tr><td>Edit a file in place</td><td><code>sed -i '' 's/a/b/' f</code></td><td><code>sed -i 's/a/b/' f</code></td><td><a class="src" href="https://www.gnu.org/software/sed/manual/sed.html#Command_002dLine-Options">GNU sed</a></td></tr>
+<tr><td>…on both</td><td colspan="2"><code>sed -i.bak 's/a/b/' f</code> then <code>rm f.bak</code></td><td><a class="src" href="https://github.com/apple-oss-distributions/text_cmds/blob/main/sed/sed.1">Apple sed(1)</a></td></tr>
+<tr><td>Open in the file browser</td><td><code>open .</code></td><td><code>explorer.exe .</code></td><td><a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/filesystems#view-your-current-directory-in-windows-file-explorer">Microsoft</a></td></tr>
+<tr><td>Copy to clipboard</td><td><code>pbcopy &lt; f</code></td><td><code>clip.exe &lt; f</code></td><td><a class="src" href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/clip">Microsoft</a></td></tr>
+<tr><td>Paste from clipboard</td><td><code>pbpaste</code></td><td><code>powershell.exe -NoProfile -Command Get-Clipboard -Raw | tr -d "\r"</code></td><td><a class="src" href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-clipboard">Microsoft</a></td></tr>
+<tr><td>Install software</td><td><code>brew install x</code></td><td><code>sudo apt install x</code> (Homebrew also runs on WSL 2)</td><td><a class="src" href="https://docs.brew.sh/Homebrew-on-Linux">Homebrew</a></td></tr>
+<tr><td>Copy and interrupt keys</td><td><kbd>⌘</kbd>+<kbd>C</kbd> copies, <kbd>Ctrl</kbd>+<kbd>C</kbd> interrupts</td><td><kbd>Ctrl</kbd>+<kbd>C</kbd> copies if text is selected, else interrupts</td><td><a class="src" href="https://learn.microsoft.com/en-us/windows/terminal/customize-settings/actions#copy">Windows Terminal</a></td></tr>
+<tr><td>Paste an image into Claude Code</td><td><kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>⌘</kbd>+<kbd>V</kbd> in iTerm2)</td><td><kbd>Alt</kbd>+<kbd>V</kbd></td><td><a class="src" href="https://code.claude.com/docs/en/interactive-mode#keyboard-shortcuts">Claude Code</a></td></tr>
+<tr><td>File names</td><td colspan="2">Case-sensitive in Linux; on <code>/mnt/c</code>, Windows rules apply</td><td><a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/filesystems#filename-and-directory-case-sensitivity">Microsoft</a></td></tr>
+<tr><td>Line endings</td><td colspan="2">LF on both; files from Windows editors may have CRLF</td><td><a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git#git-line-endings">Microsoft</a></td></tr>
+<tr><td>Other OS reachable</td><td>No</td><td>Windows drives at <code>/mnt/c</code>; Windows programs by <code>.exe</code> name</td><td><a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/filesystems">Microsoft</a></td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Shared dotfiles</h2>
+<p>If you keep one settings file for both machines, branch on <code>uname -s</code>, which prints <code>Darwin</code> on macOS and <code>Linux</code> in WSL:</p>
+<div class="cmd" data-shell="file" data-file="~/.bashrc and ~/.zshrc"><pre><code>case "$(uname -s)" in
+  Linux)
+    alias open='explorer.exe'
+    alias pbcopy='clip.exe'
+    alias pbpaste='powershell.exe -NoProfile -Command Get-Clipboard -Raw | tr -d "\r"'
+    ;;
+esac</code></pre></div>
+<p>Lesson: <a href="../lessons/0008-feel-like-your-mac.html">Close the gaps with your Mac</a>.</p>
+</section>
+</article>
+</main>
+<!-- site-footer -->
+<footer class="site-footer">
+  <p>Learn WSL: Claude Code in bash on Windows, the way it works on your Mac. <a href="https://github.com/acatlin/learn-wsl">Source on GitHub</a>.
+  Your progress is saved in this browser only.</p>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

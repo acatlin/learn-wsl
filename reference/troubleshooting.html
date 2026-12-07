@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · Learn WSL</title>
+<meta name="description" content="Symptoms and fixes for common WSL, bash, Git and Claude Code problems on Windows, each linked to its official source.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body class="page-reference">
+<!-- site-header -->
+<header class="site-header">
+  <a class="brand" href="../index.html">Learn WSL</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="../index.html#lessons">Lessons</a>
+    <a href="../reference/cheat-sheet.html">Cheat sheet</a>
+    <a href="../reference/glossary.html">Glossary</a>
+    <a href="../practice.html">Practice</a>
+    <a href="../tutor.html">AI tutor</a>
+    <a href="../resources.html">Resources</a>
+  </nav>
+</header>
+<!-- /site-header -->
+<main id="main">
+<article class="reference">
+<header class="ref-head">
+<p class="kicker">Reference</p>
+<h1>Troubleshooting</h1>
+<p class="subtitle">Find your symptom, try the fix, follow the source if it does not work. When in doubt, <code>wsl --shutdown</code> and try again.</p>
+</header>
+
+<section>
+<h2>WSL will not start or install</h2>
+<table>
+<thead><tr><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead>
+<tbody>
+<tr><td>Error <code>0x80370102</code></td><td>Turn on <em>Virtual Machine Platform</em> in Windows Features and virtualization in the PC's firmware. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/troubleshooting">Microsoft</a></td></tr>
+<tr><td><code>HCS_E_CONNECTION_TIMEOUT</code> or another timeout starting a distro</td><td><code>wsl --shutdown</code>, then try again; <code>wsl --update</code>; restart Windows. Then search the exact code in the <a href="https://github.com/microsoft/WSL/issues">WSL issues</a>.</td></tr>
+<tr><td>An install sits at 0.0%</td><td><code>wsl --install --web-download -d Ubuntu-24.04</code> <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/install#install-wsl-command">Microsoft</a></td></tr>
+<tr><td><code>wsl --install</code> only prints help</td><td>WSL is already installed: <code>wsl --list --online</code>, then <code>wsl --install -d &lt;name&gt;</code>. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/install#install-wsl-command">Microsoft</a></td></tr>
+<tr><td>A setting in <code>.wslconfig</code> or <code>wsl.conf</code> did nothing</td><td>Close every distro window, <code>wsl --shutdown</code>, wait 8 seconds, reopen. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/wsl-config#the-8-second-rule-for-configuration-changes">Microsoft</a></td></tr>
+<tr><td>Forgot the Linux password</td><td>PowerShell: <code>wsl -u root</code>, then <code>passwd &lt;user&gt;</code>. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password">Microsoft</a></td></tr>
+<tr><td>Out of disk space in Linux</td><td><code>df -h /</code> and <code>du -sh ~/code/*</code> to find the space; the virtual disk can also be expanded. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/disk-space">Microsoft</a></td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Files and the shell</h2>
+<table>
+<thead><tr><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead>
+<tbody>
+<tr><td><code>$'\r': command not found</code> running a script</td><td>Windows line endings: <code>sed -i 's/\r$//' script.sh</code>, and add <code>* text=auto eol=lf</code> to <code>.gitattributes</code>. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git#git-line-endings">Microsoft</a></td></tr>
+<tr><td>Git shows every file as modified</td><td>Line endings again: same <code>.gitattributes</code> fix. <a class="src" href="https://code.visualstudio.com/docs/remote/troubleshooting#_resolving-git-line-ending-issues-in-wsl-resulting-in-many-modified-files">VS Code</a></td></tr>
+<tr><td>Everything is slow in a project</td><td>Is it under <code>/mnt/c</code>? Move it to <code>~/code</code>. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/filesystems#file-storage-and-performance-across-file-systems">Microsoft</a></td></tr>
+<tr><td>A Windows program is "not found" from bash</td><td>Add <code>.exe</code>: <code>explorer.exe</code>, <code>clip.exe</code>, <code>ipconfig.exe</code>. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/filesystems#run-windows-tools-from-linux">Microsoft</a></td></tr>
+<tr><td>An alias or PATH change did nothing</td><td>Reload with <code>source ~/.bashrc</code>, or open a new tab.</td></tr>
+<tr><td>A web app in WSL will not open in Windows</td><td>Use <code>http://localhost:&lt;port&gt;</code> and make sure the server is running in WSL. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/networking#accessing-linux-networking-apps-from-windows-localhost">Microsoft</a></td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Claude Code</h2>
+<table>
+<thead><tr><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead>
+<tbody>
+<tr><td><code>claude: command not found</code></td><td>Add <code>~/.local/bin</code> to PATH in <code>~/.bashrc</code>, then <code>source ~/.bashrc</code>. <a class="src" href="https://code.claude.com/docs/en/troubleshoot-install#verify-your-path">Claude Code</a></td></tr>
+<tr><td><code>command -v claude</code> shows <code>/mnt/c/…</code></td><td>That is a Windows copy. Install the Linux one and keep <code>~/.local/bin</code> first in PATH. <a class="src" href="https://code.claude.com/docs/en/troubleshoot-install#npm-install-errors-in-wsl">Claude Code</a></td></tr>
+<tr><td><code>Exec format error</code></td><td>The distro is on WSL 1: <code>wsl --set-version &lt;distro&gt; 2</code>. <a class="src" href="https://code.claude.com/docs/en/troubleshoot-install#exec-format-error-on-wsl1">Claude Code</a></td></tr>
+<tr><td><code>exec: node: not found</code></td><td>WSL is using Windows Node (an npm install). Use the native installer instead. <a class="src" href="https://code.claude.com/docs/en/troubleshoot-install#npm-install-errors-in-wsl">Claude Code</a></td></tr>
+<tr><td>Login: no browser opens, or <code>localhost</code> error</td><td>Press <kbd>c</kbd> to copy the URL, sign in from Windows, paste the code; or <code>claude auth login</code>. <a class="src" href="https://code.claude.com/docs/en/troubleshoot-install#oauth-login-fails-in-wsl2-ssh-or-containers">Claude Code</a></td></tr>
+<tr><td>Searches miss files</td><td>Move the project off <code>/mnt/c</code> into <code>/home</code>. <a class="src" href="https://code.claude.com/docs/en/troubleshooting#slow-or-incomplete-search-results-on-wsl">Claude Code</a></td></tr>
+<tr><td>Pasting a screenshot does nothing</td><td>Use <kbd>Alt</kbd>+<kbd>V</kbd>. <a class="src" href="https://code.claude.com/docs/en/interactive-mode#keyboard-shortcuts">Claude Code</a></td></tr>
+<tr><td>Anything else</td><td><code>claude doctor</code>, then <code>/feedback</code> inside Claude Code or the <a href="https://github.com/anthropics/claude-code/issues">issue tracker</a>.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Git and GitHub</h2>
+<table>
+<thead><tr><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead>
+<tbody>
+<tr><td>Git asks for a password on push</td><td><code>gh auth login</code>, then <code>gh auth setup-git</code>. <a class="src" href="https://cli.github.com/manual/gh_auth_setup-git">GitHub CLI</a></td></tr>
+<tr><td>Commits show the wrong name or email</td><td><code>git config --global user.name</code> / <code>user.email</code>; WSL has its own <code>~/.gitconfig</code>. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git#git-config-file-setup">Microsoft</a></td></tr>
+</tbody>
+</table>
+</section>
+
+<p>Still stuck? Ask your <a href="../tutor.html">AI tutor</a> with the exact error, or a <a href="../resources.html#wisdom-communities">community</a>.</p>
+</article>
+</main>
+<!-- site-footer -->
+<footer class="site-footer">
+  <p>Learn WSL: Claude Code in bash on Windows, the way it works on your Mac. <a href="https://github.com/acatlin/learn-wsl">Source on GitHub</a>.
+  Your progress is saved in this browser only.</p>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

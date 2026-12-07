@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 9: Maintain, back up and fix WSL · Learn WSL</title>
+<meta name="description" content="Restart WSL, tune its memory, back up and restore a distro, reset a forgotten password, and reach Linux web apps from Windows.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body class="page-lesson">
+<!-- site-header -->
+<header class="site-header">
+  <a class="brand" href="../index.html">Learn WSL</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="../index.html#lessons">Lessons</a>
+    <a href="../reference/cheat-sheet.html">Cheat sheet</a>
+    <a href="../reference/glossary.html">Glossary</a>
+    <a href="../practice.html">Practice</a>
+    <a href="../tutor.html">AI tutor</a>
+    <a href="../resources.html">Resources</a>
+  </nav>
+</header>
+<!-- /site-header -->
+<main id="main">
+<article class="lesson">
+<header class="lesson-head">
+<p class="kicker">Lesson 9 of 9 · about 12 minutes</p>
+<h1>Maintain, back up and fix WSL</h1>
+<p class="subtitle">The handful of PowerShell commands that keep a WSL setup healthy, and the one that can destroy it.</p>
+<p class="win"><strong>Your win:</strong> you have a backup file of your Ubuntu distro and you know how to restore it.</p>
+</header>
+
+<section>
+<h2>Restart: the first fix for most problems</h2>
+<table>
+<thead><tr><th scope="col">PowerShell</th><th scope="col">It does</th></tr></thead>
+<tbody>
+<tr><td><code>wsl --list --running</code></td><td>List the distros running right now.</td></tr>
+<tr><td><code>wsl --terminate Ubuntu</code></td><td>Stop one distro.</td></tr>
+<tr><td><code>wsl --shutdown</code></td><td>Stop every distro and the WSL 2 virtual machine. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands#shutdown">Microsoft: Shutdown</a></td></tr>
+<tr><td><code>wsl --update</code> · <code>wsl --version</code></td><td>Update WSL; show its version.</td></tr>
+</tbody>
+</table>
+<p>Inside Ubuntu, keep packages current with <code>sudo apt update &amp;&amp; sudo apt upgrade</code> (<a href="0001-install-wsl.html">Lesson 1</a>).</p>
+</section>
+
+<section>
+<h2>Tune WSL with two settings files</h2>
+<p><strong><code>.wslconfig</code></strong>, in your Windows user folder (<code>%UserProfile%</code>), sets the virtual machine for all WSL 2 distros. By default WSL 2 may use up to half of your PC's memory and all its processors. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/wsl-config#configuration-settings-for-wslconfig">Microsoft: .wslconfig settings</a> To cap it:</p>
+<div class="cmd" data-shell="file" data-file="C:\Users\you\.wslconfig"><pre><code>[wsl2]
+memory=8GB
+processors=4</code></pre></div>
+<p><strong><code>/etc/wsl.conf</code></strong>, inside a distro, sets that distro alone, such as turning on systemd (current Ubuntu has it on already). <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/wsl-config#systemd-support">Microsoft: systemd support</a></p>
+<div class="note warn"><span class="note-title">The 8-second rule</span>
+<p>Changes apply only after WSL has stopped completely, which "typically takes about 8 seconds after closing ALL instances of the distribution shell". <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/wsl-config#the-8-second-rule-for-configuration-changes">Microsoft: The 8 second rule</a> Run <code>wsl --shutdown</code> to be sure, then open Ubuntu again.</p></div>
+</section>
+
+<section>
+<h2>Back up, and restore</h2>
+<ol class="steps" data-steps="l9-backup">
+<li><p>Make a folder for backups and export your distro to a single file. Close Ubuntu first. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands#export-a-distribution">Microsoft: Export a distribution</a></p>
+<div class="cmd" data-shell="ps"><pre><code>mkdir $HOME\wsl-backup
+wsl --export Ubuntu $HOME\wsl-backup\ubuntu.tar</code></pre></div></li>
+<li><p>Check the file exists and has a sensible size (it holds your whole Linux system):</p>
+<div class="cmd" data-shell="ps"><pre><code>Get-ChildItem $HOME\wsl-backup</code></pre></div></li>
+<li><p>To restore, import the file as a distro, here under a new name so the original is untouched: <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands#import-a-distribution">Microsoft: Import a distribution</a></p>
+<div class="cmd" data-shell="ps"><pre><code>wsl --import Ubuntu-restored $HOME\wsl\Ubuntu-restored $HOME\wsl-backup\ubuntu.tar
+wsl -d Ubuntu-restored</code></pre></div>
+<p>If the restored distro opens as <code>root</code> instead of your user, set your user as the default in its <code>/etc/wsl.conf</code>, then restart WSL: <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/wsl-config#user-settings">Microsoft: User settings</a></p>
+<div class="cmd" data-shell="file" data-file="/etc/wsl.conf"><pre><code>[user]
+default=ada</code></pre></div></li>
+</ol>
+<div class="note warn"><span class="note-title">wsl --unregister deletes everything</span>
+<p><code>wsl --unregister Ubuntu</code> removes the distro and all its data, settings and software, with no undo. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands#unregister-or-uninstall-a-linux-distribution">Microsoft: Unregister</a> Export first. Ever.</p></div>
+</section>
+
+<section>
+<h2>Three fixes worth knowing</h2>
+<h3>Forgot your Linux password</h3>
+<p>From PowerShell, enter the distro as root, then set a new password for your user: <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password">Microsoft: Reset your password</a></p>
+<div class="cmd" data-shell="ps"><pre><code>wsl -u root</code></pre></div>
+<div class="cmd"><pre><code>passwd ada
+exit</code></pre></div>
+<h3>Running out of disk</h3>
+<p>Each distro lives in a virtual disk that grows as needed, up to 1 TB by default. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/disk-space">Microsoft: WSL disk space</a> Look before you delete:</p>
+<div class="cmd"><pre><code>df -h /
+du -sh ~/code/*</code></pre></div>
+<p><code>df -h</code> shows free space per file system; <code>du -sh</code> totals each folder. Old <code>node_modules</code> folders are frequent culprits.</p>
+<h3>Open a Linux web app in Windows</h3>
+<p>A development server in Ubuntu, such as one on port 3000, opens in your Windows browser at <code>http://localhost:3000</code>. <a class="src" href="https://learn.microsoft.com/en-us/windows/wsl/networking#accessing-linux-networking-apps-from-windows-localhost">Microsoft: Accessing Linux apps from Windows</a></p>
+<p>Anything else: <a href="../reference/troubleshooting.html">Troubleshooting</a>, then the <a href="https://github.com/microsoft/WSL/issues">WSL issue tracker</a>.</p>
+</section>
+
+<section id="check">
+<h2>Check yourself</h2>
+<p>Last lesson. After this, the <a href="../practice.html">Practice</a> page mixes questions from every lesson and brings back the ones you missed.</p>
+<div class="quiz" data-quiz="0009"><noscript><p>The quiz needs JavaScript.</p></noscript></div>
+<h3>Type it from memory</h3>
+<div class="drill" data-drill="0009"></div>
+</section>
+
+<section class="after">
+<div class="primary-source"><span class="note-title">Primary source</span>
+<p>Microsoft Learn, <a href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands">Basic commands for WSL</a> and <a href="https://learn.microsoft.com/en-us/windows/wsl/wsl-config">Advanced settings configuration in WSL</a>.</p></div>
+<div class="ask-tutor"><span class="note-title">Ask your tutor</span>
+<p>When something breaks, give your tutor the exact error. <a href="../tutor.html">More tutor prompts</a></p>
+<div class="copyable"><pre>Something is wrong with WSL on my Windows PC. Here is exactly what I ran and what it printed:
+[paste here]
+And here is the output of `wsl --version` and `wsl --list --verbose`:
+[paste here]
+Ask me questions one at a time to narrow it down, explain what each check tells us, and don't suggest anything that deletes data (like wsl --unregister) without warning me and showing me how to back up first.</pre></div></div>
+<p><button class="lesson-done" type="button" data-lesson="0009">Mark this lesson done</button></p>
+</section>
+</article>
+<!-- lesson-nav -->
+<nav class="lesson-nav" aria-label="Lesson sequence">
+  <a class="prev" href="0008-feel-like-your-mac.html">← Lesson 8: Close the gaps with your Mac</a>
+  <a class="next" href="../practice.html">Practice everything →</a>
+</nav>
+<!-- /lesson-nav -->
+</main>
+<!-- site-footer -->
+<footer class="site-footer">
+  <p>Learn WSL: Claude Code in bash on Windows, the way it works on your Mac. <a href="https://github.com/acatlin/learn-wsl">Source on GitHub</a>.
+  Your progress is saved in this browser only.</p>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>
